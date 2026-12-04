@@ -47,7 +47,7 @@ Le bloc `<details>` (« Voir les fonctions ») est facultatif.
 
 ### Remplacer le CV
 Remplacer `assets/cv/CV-RAKOTOJAONA-Tsiaronomena-Rohann.pdf` par la nouvelle version, en gardant le même nom.
-Mettre à jour le poids indiqué dans la section Parcours (« PDF, 78 Ko »).
+Mettre à jour le poids indiqué dans la section Parcours (« PDF, 79 Ko »).
 
 ### Scène 3D de l'accueil
 Elle est dessinée par `assets/js/scene3d.js`. Le contenu des plaques (tables, règles, cartes du
