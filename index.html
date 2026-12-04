@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RAKOTOJAONA Tsiaronomena Rohann, développeur en Génie Logiciel</title>
+  <meta name="description" content="Portfolio de RAKOTOJAONA Tsiaronomena Rohann, étudiant en 3e année de Licence Informatique (Génie Logiciel) à l'ESMIA, Antananarivo. Applications de gestion, de la base de données à l'interface. À la recherche d'un stage.">
+  <meta name="author" content="RAKOTOJAONA Tsiaronomena Rohann">
+  <meta name="theme-color" content="#000000">
+
+  <!-- Aperçu du lien quand il est partagé (LinkedIn, WhatsApp...) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="RAKOTOJAONA Tsiaronomena Rohann, développeur en Génie Logiciel">
+  <meta property="og:description" content="Applications de gestion, de la base de données à l'interface. Étudiant en L3 à l'ESMIA, à la recherche d'un stage.">
+  <meta property="og:locale" content="fr_FR">
+
+  <!-- Applique le thème choisi AVANT l'affichage, pour éviter un flash de la mauvaise couleur -->
+  <script>
+    (function () {
+      var racine = document.documentElement;
+      racine.classList.add("js");
+      try {
+        var theme = localStorage.getItem("theme");
+        if (theme === "light" || theme === "dark") racine.setAttribute("data-theme", theme);
+      } catch (e) { /* stockage indisponible : on garde le thème sombre */ }
+    })();
+  </script>
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+
+  <!-- Une seule police (Inter, comme les titres d'Odoo), préchargée pour éviter un saut du texte -->
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/main.js" defer></script>
+  <!-- Scène 3D de l'accueil : charge Three.js seulement si le navigateur gère WebGL -->
+  <script src="assets/js/scene3d.js" defer></script>
+</head>
+<body>
+  <!-- ============ BIBLIOTHÈQUE D'ICÔNES (style Lucide, licence ISC) ============
+       Chaque icône est un <symbol> réutilisé avec <svg><use href="#i-nom"/></svg> -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+  </svg>
+
+  <!-- Lien d'évitement : permet aux utilisateurs du clavier de sauter directement au contenu -->
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+  <!-- ============ EN-TÊTE ============ -->
+  <header class="entete">
+    <div class="conteneur entete__ligne">
+      <!-- Nom complet : nom de famille en gras, prénoms plus discrets (sur deux lignes sur téléphone) -->
+      <a class="marque" href="#accueil" aria-label="RAKOTOJAONA Tsiaronomena Rohann, retour en haut de la page">
+        <span class="marque__famille">RAKOTOJAONA</span>
+        <span class="marque__prenoms">Tsiaronomena Rohann</span>
+      </a>
+
+      <nav class="nav" id="nav-principale" aria-label="Navigation principale">
+        <ul class="nav__liste">
+          <li><a class="nav__lien" href="#projets">Projets</a></li>
+          <li><a class="nav__lien" href="#competences">Compétences</a></li>
+          <li><a class="nav__lien" href="#parcours">Parcours</a></li>
+          <li><a class="nav__lien" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="entete__outils">
+        <!-- Bouton de thème : soleil en mode sombre (pour passer en clair), lune en mode clair -->
+        <button class="bouton-icone theme-bascule" type="button" aria-label="Passer en mode clair">
+          <svg class="icone theme-bascule__soleil" aria-hidden="true"><use href="#i-sun"/></svg>
+          <svg class="icone theme-bascule__lune" aria-hidden="true"><use href="#i-moon"/></svg>
+        </button>
+        <!-- Bouton du menu, visible uniquement sur téléphone -->
+        <button class="bouton-icone menu-bascule" type="button" aria-expanded="false" aria-controls="nav-principale" aria-label="Ouvrir le menu">
+          <svg class="icone menu-bascule__ouvrir" aria-hidden="true"><use href="#i-menu"/></svg>
+          <svg class="icone menu-bascule__fermer" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenu">
+
+    <!-- ============ ACCUEIL ============
+         Sur ordinateur : texte à gauche, scène 3D à droite, nom géant en bas sur toute la largeur.
+         Sur téléphone : le nom en premier, puis le texte, puis la scène. -->
+    <section class="accueil" id="accueil" aria-labelledby="titre-accueil">
+      <div class="conteneur accueil__grille">
+
+        <!-- Le nom de famille est agrandi par main.js pour occuper exactement toute la largeur -->
+        <h1 class="accueil__nom" id="titre-accueil">
+          <span class="accueil__famille">RAKOTOJAONA</span>
+          <span class="accueil__prenoms">Tsiaronomena Rohann</span>
+        </h1>
+
+        <div class="accueil__texte">
+          <p class="dispo">
+            <span class="dispo__point" aria-hidden="true"></span>
+            <span>Disponible pour un stage à partir du <time datetime="2026-12-21">21 décembre 2026</time></span>
+          </p>
+          <p class="accueil__accroche">Je construis des applications de gestion, de la base de données à l'interface.</p>
+          <p class="accueil__statut">
+            Étudiant en 3<sup>e</sup> année de Licence Informatique, parcours Génie Logiciel, à l'ESMIA, à Antananarivo.
+            Je cherche un stage en développement logiciel ou web.
+          </p>
+          <div class="actions">
+            <a class="bouton bouton--principal" href="#projets">Voir mes projets</a>
+            <a class="bouton bouton--secondaire" href="assets/cv/CV-RAKOTOJAONA-Tsiaronomena-Rohann.pdf" download>
+              <svg class="icone" aria-hidden="true"><use href="#i-download"/></svg>
+              Télécharger mon CV
+            </a>
+          </div>
+        </div>
+
+        <!--
+          SCÈNE 3D (Three.js, dessinée par assets/js/scene3d.js)
+          PharmaGest éclaté en trois plaques : interface, règles métier, modèle de données.
+          Des points bleus (les données) circulent d'une couche à l'autre.
+          Sans WebGL, une version simplifiée en CSS (.pile-iso) reste affichée.
+        -->
+        <figure class="scene-3d">
+          <div class="scene-3d__cadre" aria-hidden="true">
+            <canvas class="scene-3d__toile"></canvas>
+            <div class="scene-3d__repli">
+              <div class="pile-iso">
+                <span class="pile-iso__plan">Interface</span>
+                <span class="pile-iso__plan">Logique</span>
+                <span class="pile-iso__plan">Données</span>
+              </div>
+            </div>
+          </div>
+          <figcaption class="scene-3d__legende">PharmaGest vu en trois couches : l'interface, les règles métier et le modèle de données.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ PROJETS ============ -->
+    <section class="section" id="projets" aria-labelledby="titre-projets">
+      <div class="conteneur">
+        <header class="section__tete">
+          <h2 class="section__titre" id="titre-projets">Projets</h2>
+          <p class="section__intro">Six projets, du web au mobile. Chacun est décrit par ses trois couches : l'interface, la logique et les données.</p>
+        </header>
+
+        <!-- Projet principal : PharmaGest, présenté en étude de cas -->
+        <article class="etude" aria-labelledby="titre-pharmagest">
+          <header class="etude__tete">
+            <div>
+              <h3 class="etude__titre" id="titre-pharmagest">PharmaGest</h3>
+              <p class="etude__resume">Application web de gestion de pharmacie, en Django, réalisée d'après un cahier des charges.</p>
+            </div>
+            <div class="etude__meta">
+              <p>Projet de Licence 3, version 1.0 livrée le 18 novembre 2026</p>
+              <a class="bouton bouton--secondaire" href="https://github.com/Rohann-777/pharmagest" target="_blank" rel="noopener">
+                <svg class="icone" aria-hidden="true"><use href="#i-github"/></svg>
+                Voir le code sur GitHub
+                <svg class="icone icone--petite" aria-hidden="true"><use href="#i-external"/></svg>
+                <span class="visuellement-cache">(nouvel onglet)</span>
+              </a>
+            </div>
+          </header>
+
+          <!-- Captures d'écran. Un clic les agrandit (sans JavaScript, le lien ouvre simplement l'image). -->
+          <div class="ecrans">
+            <figure class="capture capture--grande">
+              <a class="capture__lien" href="assets/img/pharmagest/tableau-de-bord.webp" aria-label="Agrandir la capture du tableau de bord">
+                <img src="assets/img/pharmagest/tableau-de-bord.webp" width="1364" height="647" loading="lazy" decoding="async"
+                     alt="Tableau de bord de PharmaGest : ventes du jour, médicaments sous le seuil d'alerte, lots périmés et péremptions sous 30 jours.">
+                <span class="capture__zoom" aria-hidden="true"><svg class="icone"><use href="#i-expand"/></svg></span>
+              </a>
+              <figcaption>Tableau de bord : ventes du jour, alertes de stock et de péremption.</figcaption>
+            </figure>
+            <figure class="capture">
+              <a class="capture__lien" href="assets/img/pharmagest/rapport-ventes.webp" aria-label="Agrandir la capture du rapport des ventes">
+                <img src="assets/img/pharmagest/rapport-ventes.webp" width="1366" height="648" loading="lazy" decoding="async"
+                     alt="Rapport des ventes de PharmaGest : choix de la période, chiffre d'affaires, panier moyen, graphique par jour et export PDF.">
+                <span class="capture__zoom" aria-hidden="true"><svg class="icone"><use href="#i-expand"/></svg></span>
+              </a>
+              <figcaption>Rapport des ventes par période, avec graphique et export PDF.</figcaption>
+            </figure>
+            <figure class="capture">
+              <a class="capture__lien" href="assets/img/pharmagest/connexion.webp" aria-label="Agrandir la capture de la page de connexion">
+                <img src="assets/img/pharmagest/connexion.webp" width="1364" height="647" loading="lazy" decoding="async"
+                     alt="Page de connexion de PharmaGest avec identifiant et mot de passe.">
+                <span class="capture__zoom" aria-hidden="true"><svg class="icone"><use href="#i-expand"/></svg></span>
+              </a>
+              <figcaption>Page de connexion. L'accès dépend du rôle de chaque utilisateur.</figcaption>
+            </figure>
+          </div>
+
+          <div class="etude__corps">
+            <div class="etude__fonctions">
+              <h4 class="sous-titre">Fonctions</h4>
+              <ul class="fonctions">
+                <li>Catalogue de médicaments avec photos</li>
+                <li>Stock par lots et règle FEFO<small>Le lot qui expire en premier sort en premier.</small></li>
+                <li>Fournisseurs, commandes d'achat et réceptions</li>
+                <li>Caisse avec reçu PDF</li>
+                <li>Tableau de bord d'alertes<small>Lots périmés, péremptions sous 30 jours, seuils de stock.</small></li>
+                <li>Rapport des ventes par période<small>Graphiques et export PDF.</small></li>
+                <li>Rôles et permissions</li>
+              </ul>
+            </div>
+
+            <div class="etude__pile">
+              <h4 class="sous-titre">Les trois couches</h4>
+              <dl class="couches-projet">
+                <div><dt>Interface</dt><dd>Bootstrap 5, reçus et rapports PDF avec ReportLab</dd></div>
+                <div><dt>Logique</dt><dd>Python, Django, rôles et permissions, tests automatisés</dd></div>
+                <div><dt>Données</dt><dd>SQLite ou PostgreSQL, photos des médicaments avec Pillow</dd></div>
+              </dl>
+
+              <h4 class="sous-titre">12 règles de gestion appliquées et testées, dont</h4>
+              <ul class="regles">
+                <li><svg class="icone" aria-hidden="true"><use href="#i-check"/></svg>Le stock n'est jamais négatif.</li>
+                <li><svg class="icone" aria-hidden="true"><use href="#i-check"/></svg>Une vente n'est comptée qu'une seule fois.</li>
+                <li><svg class="icone" aria-hidden="true"><use href="#i-check"/></svg>Les transactions sont atomiques.</li>
+                <li><svg class="icone" aria-hidden="true"><use href="#i-check"/></svg>Les prix historiques sont figés.</li>
+              </ul>
+
+              <p class="etude__doc">Documentation : dossier de conception (MCD, MLD, UML) et guide d'utilisation.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Autres projets : TSENAN’TSIKA a un dépôt public, les autres sont privés (aucun lien) -->
+        <div class="index-projets">
+
+          <!-- Projet transversal (source : CV), dépôt GitHub public -->
+          <article class="projet" aria-labelledby="titre-tsenantsika">
+            <div class="projet__intro">
+              <h3 class="projet__titre" id="titre-tsenantsika">TSENAN’TSIKA</h3>
+              <p class="projet__contexte">
+                <span>Projet transversal, <time datetime="2026-05">mai 2026</time></span>
+                <a class="projet__depot" href="https://github.com/Rohann-777/Tsenan-tsika" target="_blank" rel="noopener">
+                  <svg class="icone" aria-hidden="true"><use href="#i-github"/></svg>Voir le code sur GitHub<svg class="icone icone--petite" aria-hidden="true"><use href="#i-external"/></svg>
+                  <span class="visuellement-cache">(nouvel onglet)</span>
+                </a>
+              </p>
+              <p class="projet__resume">Système d'information qui surveille, en temps quasi réel, les prix des produits alimentaires de première nécessité à Madagascar.</p>
+            </div>
+            <dl class="couches-projet">
+              <div><dt>Interface</dt><dd>React (Vite) pour le web, React Native (Expo) pour le mobile</dd></div>
+              <div><dt>Logique</dt><dd>Python 3, FastAPI, authentification JWT, mots de passe hachés avec bcrypt, export PDF avec fpdf2</dd></div>
+              <div><dt>Données</dt><dd>PostgreSQL, ORM SQLAlchemy</dd></div>
+            </dl>
+            <details class="projet__detail">
+              <summary><svg class="icone" aria-hidden="true"><use href="#i-plus"/></svg>Voir les fonctions</summary>
+              <div class="projet__detail-contenu">
+                <ul class="liste">
+                  <li>Collecte des prix sur le terrain par des agents affectés à des villes pilotes.</li>
+                  <li>Détection automatique des variations de prix anormales.</li>
+                  <li>Calcul d'itinéraires d'approvisionnement optimaux.</li>
+                  <li>Tableau de bord destiné aux analystes du ministère et aux citoyens.</li>
+                </ul>
+              </div>
+            </details>
+          </article>
+
+          <!-- Jeu en Python (source : README du projet) -->
+          <article class="projet" aria-labelledby="titre-policiers">
+            <div class="projet__intro">
+              <h3 class="projet__titre" id="titre-policiers">Policiers et Voleur</h3>
+              <p class="projet__contexte">
+                Intelligence artificielle, semestre 5
+                <span class="prive"><svg class="icone" aria-hidden="true"><use href="#i-lock"/></svg>Dépôt privé</span>
+              </p>
+              <p class="projet__resume">Deux intelligences artificielles qui s'affrontent : trois policiers poursuivent un voleur sur un plateau de 21 intersections. Aucun humain ne joue, chaque camp est piloté par son propre algorithme minimax, sur deux ordinateurs reliés en réseau.</p>
+            </div>
+            <dl class="couches-projet">
+              <div><dt>Interface</dt><dd>Pygame : menu, écran d'attente, partie et fin de partie</dd></div>
+              <div><dt>Logique</dt><dd>Deux minimax indépendants, parcours en largeur, réseau local avec messages JSON et threads</dd></div>
+              <div><dt>Données</dt><dd>Plateau en graphe de 21 intersections, état de la partie dans un tuple de 4 nombres</dd></div>
+            </dl>
+            <details class="projet__detail">
+              <summary><svg class="icone" aria-hidden="true"><use href="#i-plus"/></svg>Voir les règles et l'intelligence artificielle</summary>
+              <div class="projet__detail-contenu">
+                <div>
+                  <h4 class="sous-titre">Règles du jeu</h4>
+                  <ul class="liste">
+                    <li>Le voleur gagne s'il revient sur sa base (l'intersection 10).</li>
+                    <li>Les policiers gagnent s'ils bloquent toutes ses sorties : pas de capture au contact.</li>
+                    <li>À chaque tour, le voleur bouge, puis un seul policier.</li>
+                    <li>Partie nulle au bout de 150 tours.</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 class="sous-titre">Intelligence artificielle et réseau</h4>
+                  <ul class="liste">
+                    <li>Deux fonctions d'évaluation distinctes : le voleur combine sa distance à la base (parcours en largeur) et ses sorties libres ; les policiers réduisent ses sorties.</li>
+                    <li>Pénalité de répétition et tirage au sort entre coups de même valeur, pour des parties variées.</li>
+                    <li>Messages JSON entre les deux PC, avec vérification de l'état du plateau à chaque coup.</li>
+                    <li>Réseau dans un fil séparé pour ne pas figer l'affichage.</li>
+                  </ul>
+                </div>
+              </div>
+            </details>
+          </article>
+
+          <article class="projet" aria-labelledby="titre-textile">
+            <div class="projet__intro">
+              <h3 class="projet__titre" id="titre-textile">Gestion de commandes textile</h3>
+              <p class="projet__contexte">
+                <span>Projet Framework Java, <time datetime="2026">2026</time></span>
+                <span class="prive"><svg class="icone" aria-hidden="true"><use href="#i-lock"/></svg>Dépôt privé</span>
+              </p>
+              <p class="projet__resume">Suivi des commandes d'une entreprise textile, de la prise en charge à la livraison.</p>
+            </div>
+            <dl class="couches-projet">
+              <div><dt>Interface</dt><dd>Thymeleaf et API REST, qui partagent la même couche métier</dd></div>
+              <div><dt>Logique</dt><dd>Spring Boot, Spring Security avec 4 rôles, DTO validés, exceptions métier centralisées</dd></div>
+              <div><dt>Données</dt><dd>JPA, base H2 ; les entités ne sont jamais exposées</dd></div>
+            </dl>
+            <details class="projet__detail">
+              <summary><svg class="icone" aria-hidden="true"><use href="#i-plus"/></svg>Voir le workflow et les règles métier</summary>
+              <div class="projet__detail-contenu">
+                <div>
+                  <h4 class="sous-titre" id="titre-workflow">Workflow de production</h4>
+                  <!-- Une vraie séquence : les étapes sont numérotées -->
+                  <ol class="workflow" aria-labelledby="titre-workflow">
+                    <li>Commande</li>
+                    <li>Coupe</li>
+                    <li>Couture</li>
+                    <li>Finition</li>
+                    <li>Contrôle qualité</li>
+                    <li>Livraison</li>
+                  </ol>
+                </div>
+                <div>
+                  <h4 class="sous-titre">Règles métier</h4>
+                  <ul class="liste">
+                    <li>Impossible de livrer une commande non conforme ou de modifier une commande livrée.</li>
+                    <li>Priorités et gestion des retards.</li>
+                    <li>Rôles : ADMIN, MANAGER, OPERATOR, USER.</li>
+                    <li>Pagination, tri et filtres.</li>
+                  </ul>
+                </div>
+              </div>
+            </details>
+          </article>
+
+          <article class="projet" aria-labelledby="titre-catalogue">
+            <div class="projet__intro">
+              <h3 class="projet__titre" id="titre-catalogue">Catalogue de produits</h3>
+              <p class="projet__contexte">
+                Application web
+                <span class="prive"><svg class="icone" aria-hidden="true"><use href="#i-lock"/></svg>Dépôt privé</span>
+              </p>
+              <p class="projet__resume">Gestion de produits et de catégories, avec un CRUD complet.</p>
+            </div>
+            <dl class="couches-projet">
+              <div><dt>Interface</dt><dd>Vues Blade avec un layout et des composants réutilisables</dd></div>
+              <div><dt>Logique</dt><dd>Laravel, validation par Form Requests</dd></div>
+              <div><dt>Données</dt><dd>Relations Eloquent, base SQLite</dd></div>
+            </dl>
+          </article>
+
+          <article class="projet" aria-labelledby="titre-etudiants">
+            <div class="projet__intro">
+              <h3 class="projet__titre" id="titre-etudiants">Gestion des étudiants</h3>
+              <p class="projet__contexte">
+                Application Android
+                <span class="prive"><svg class="icone" aria-hidden="true"><use href="#i-lock"/></svg>Dépôt privé</span>
+              </p>
+              <p class="projet__resume">Ajout, modification, suppression et recherche d'étudiants sur tous les champs (nom, prénom, âge, e-mail).</p>
+            </div>
+            <dl class="couches-projet">
+              <div><dt>Interface</dt><dd>Écrans Android, navigation par menu déroulant</dd></div>
+              <div><dt>Logique</dt><dd>Java, Android Studio</dd></div>
+              <div><dt>Données</dt><dd>Base SQLite locale</dd></div>
+            </dl>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ COMPÉTENCES ============
+         Rangées par couche, comme les projets. La petite pile 3D indique la couche concernée. -->
+    <section class="section" id="competences" aria-labelledby="titre-competences">
+      <div class="conteneur">
+        <header class="section__tete">
+          <h2 class="section__titre" id="titre-competences">Compétences</h2>
+          <p class="section__intro">Rangées par couche, comme mes projets. Puis la méthode, les outils et les langues.</p>
+        </header>
+
+        <div class="couches">
+          <div class="couche">
+            <div class="couche__tete">
+              <span class="mini-pile" data-couche="interface" aria-hidden="true"><i></i><i></i><i></i></span>
+              <h3 class="couche__nom">Interface</h3>
+            </div>
+            <ul class="couche__liste">
+              <li>HTML</li><li>CSS</li><li>JavaScript</li><li>React.js</li><li>Thymeleaf</li><li>Bootstrap 5</li>
+              <li>React Native (Expo)</li><li>Android (Java)</li>
+            </ul>
+          </div>
+          <div class="couche">
+            <div class="couche__tete">
+              <span class="mini-pile" data-couche="logique" aria-hidden="true"><i></i><i></i><i></i></span>
+              <h3 class="couche__nom">Logique</h3>
+            </div>
+            <ul class="couche__liste">
+              <li>Java</li><li>Python</li><li>PHP</li><li>Spring Boot</li><li>Spring Security</li><li>Django</li>
+              <li>FastAPI</li><li>Laravel</li><li>Node.js</li><li>API REST</li><li>Architecture MVC</li>
+            </ul>
+          </div>
+          <div class="couche">
+            <div class="couche__tete">
+              <span class="mini-pile" data-couche="donnees" aria-hidden="true"><i></i><i></i><i></i></span>
+              <h3 class="couche__nom">Données</h3>
+            </div>
+            <ul class="couche__liste">
+              <li>SQL</li><li>PostgreSQL</li><li>MySQL</li><li>SQLite</li>
+              <li>JPA / Hibernate</li><li>SQLAlchemy</li><li>Django ORM</li><li>Merise (MCD, MLD)</li>
+            </ul>
+          </div>
+          <div class="couche couche--hors-pile">
+            <div class="couche__tete">
+              <h3 class="couche__nom">Méthode et outils</h3>
+            </div>
+            <ul class="couche__liste couche__liste--dense">
+              <li>UML</li><li>Tests automatisés</li><li>Git</li><li>GitHub</li><li>Docker</li><li>Postman</li>
+              <li>Android Studio</li><li>VS Code</li><li>Eclipse</li><li>pgAdmin</li><li>WAMP / XAMPP</li>
+            </ul>
+          </div>
+          <div class="couche couche--hors-pile">
+            <div class="couche__tete">
+              <h3 class="couche__nom">Systèmes et bureautique</h3>
+            </div>
+            <ul class="couche__liste couche__liste--dense">
+              <li>Windows</li><li>Linux</li><li>Android</li><li>Réseau Cisco</li>
+              <li>Microsoft Office (Excel avancé)</li><li>Canva</li><li>Figma</li>
+            </ul>
+          </div>
+          <div class="couche couche--hors-pile">
+            <div class="couche__tete">
+              <h3 class="couche__nom">Langues</h3>
+            </div>
+            <ul class="couche__liste">
+              <li>Malagasy<span class="niveau">Langue maternelle</span></li>
+              <li>Français<span class="niveau">Courant, DELF B2</span></li>
+              <li>Anglais<span class="niveau">Intermédiaire, certificat ELI</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PARCOURS ============ -->
+    <section class="section" id="parcours" aria-labelledby="titre-parcours">
+      <div class="conteneur">
+        <header class="section__tete">
+          <h2 class="section__titre" id="titre-parcours">Parcours</h2>
+          <p class="section__intro">Ma formation, de la Licence au baccalauréat, et mes diplômes de langue.</p>
+        </header>
+
+        <ol class="parcours">
+          <li class="etape etape--actuelle">
+            <p class="etape__date">2026 – aujourd'hui</p>
+            <div class="etape__corps">
+              <h3>3<sup>e</sup> année de Licence Informatique, parcours Génie Logiciel</h3>
+              <p>ESMIA Innovation, Antananarivo. Parcours Services Informatiques aux Organisations (SIO), option Génie Logiciel.</p>
+            </div>
+            <p class="etape__statut"><span class="dispo__point" aria-hidden="true"></span>En cours</p>
+          </li>
+          <li class="etape">
+            <p class="etape__date">2026</p>
+            <div class="etape__corps">
+              <h3>DELF B2, diplôme de français</h3>
+              <p>Alliance Française d'Antananarivo. Obtenu en parallèle de mes études.</p>
+            </div>
+          </li>
+          <li class="etape">
+            <p class="etape__date">2025 – 2026</p>
+            <div class="etape__corps">
+              <h3>2<sup>e</sup> année de Licence SIO, tronc commun</h3>
+              <p>ESMIA Innovation, Antananarivo.</p>
+            </div>
+          </li>
+          <li class="etape">
+            <p class="etape__date">2024 – 2025</p>
+            <div class="etape__corps">
+              <h3>1<sup>re</sup> année de Licence SIO, tronc commun</h3>
+              <p>ESMIA Innovation, Antananarivo.</p>
+            </div>
+          </li>
+          <li class="etape">
+            <p class="etape__date">2022 – 2023</p>
+            <div class="etape__corps">
+              <h3>Formation en anglais et certificat</h3>
+              <p><span lang="en">ELI (English Language Institute)</span>. Apprentissage de l'anglais, validé par un certificat.</p>
+            </div>
+          </li>
+          <li class="etape">
+            <p class="etape__date">2022</p>
+            <div class="etape__corps">
+              <h3>Baccalauréat série D</h3>
+              <p>Saint Michel Itaosy, Antananarivo.</p>
+            </div>
+          </li>
+        </ol>
+
+        <a class="lien-cv" href="assets/cv/CV-RAKOTOJAONA-Tsiaronomena-Rohann.pdf" download>
+          <span class="lien-cv__texte">Télécharger mon CV</span>
+          <span class="lien-cv__poids">PDF, 78 Ko</span>
+          <svg class="icone lien-cv__icone" aria-hidden="true"><use href="#i-download"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section contact" id="contact" aria-labelledby="titre-contact">
+      <div class="conteneur">
+        <h2 class="contact__titre" id="titre-contact">Vous proposez un stage en développement logiciel ou web ? Écrivez-moi.</h2>
+
+        <div class="contact__mail">
+          <a class="contact__adresse" href="mailto:rohannomena@gmail.com">rohannomena<wbr>@gmail.com</a>
+          <!-- Bouton « Copier » : affiché seulement si le navigateur le permet (voir main.js) -->
+          <button class="bouton-icone copier" type="button" data-copier="rohannomena@gmail.com" aria-label="Copier l'adresse e-mail" hidden>
+            <svg class="icone copier__icone" aria-hidden="true"><use href="#i-copy"/></svg>
+            <svg class="icone copier__ok" aria-hidden="true"><use href="#i-check"/></svg>
+          </button>
+        </div>
+
+        <ul class="contact__autres">
+          <li>
+            <span class="contact__type">Téléphone</span>
+            <a href="tel:+261321842649">+261 32 18 426 49</a>
+          </li>
+          <li>
+            <span class="contact__type">GitHub</span>
+            <a href="https://github.com/Rohann-777" target="_blank" rel="noopener">github.com/Rohann-777<span class="visuellement-cache"> (nouvel onglet)</span></a>
+          </li>
+        </ul>
+        <!-- Message lu par les lecteurs d'écran après une copie -->
+        <p class="visuellement-cache" role="status" id="annonce-copie"></p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pied">
+    <div class="conteneur pied__ligne">
+      <p>RAKOTOJAONA Tsiaronomena Rohann, Antananarivo, Madagascar.</p>
+      <a class="pied__haut" href="#accueil">
+        Retour en haut
+        <svg class="icone" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Fenêtre d'agrandissement des captures (gérée par assets/js/main.js) -->
+  <dialog class="visionneuse" aria-label="Capture d'écran agrandie">
+    <button class="bouton-icone visionneuse__fermer" type="button" aria-label="Fermer">
+      <svg class="icone" aria-hidden="true"><use href="#i-close"/></svg>
+    </button>
+    <img class="visionneuse__image" alt="">
+  </dialog>
+</body>
+</html>
