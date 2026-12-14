@@ -236,7 +236,7 @@
           </div>
         </article>
 
-        <!-- Autres projets : TSENAN’TSIKA a un dépôt public, les autres sont privés (aucun lien) -->
+        <!-- Autres projets : TSENAN’TSIKA et Zaitra ont un dépôt public, les autres sont privés (aucun lien) -->
         <div class="index-projets">
 
           <!-- Projet transversal (source : CV), dépôt GitHub public -->
@@ -266,6 +266,60 @@
                   <li>Calcul d'itinéraires d'approvisionnement optimaux.</li>
                   <li>Tableau de bord destiné aux analystes du ministère et aux citoyens.</li>
                 </ul>
+              </div>
+            </details>
+          </article>
+
+          <!-- Zaitra, anciennement « Gestion de commandes textile ».
+               Dépôt GitHub public ; contenu vérifié dans le README et le code du projet. -->
+          <article class="projet" aria-labelledby="titre-zaitra">
+            <div class="projet__intro">
+              <h3 class="projet__titre" id="titre-zaitra">Zaitra</h3>
+              <p class="projet__contexte">
+                <span>Projet Framework Java, <time datetime="2026">2026</time></span>
+                <a class="projet__depot" href="https://github.com/Rohann-777/Zaitra" target="_blank" rel="noopener">
+                  <svg class="icone" aria-hidden="true"><use href="#i-github"/></svg>Voir le code sur GitHub<svg class="icone icone--petite" aria-hidden="true"><use href="#i-external"/></svg>
+                  <span class="visuellement-cache">(nouvel onglet)</span>
+                </a>
+              </p>
+              <p class="projet__resume">Gestion de production textile : suivi des commandes clients de la coupe à la livraison, avec contrôle des quantités à chaque étape, contrôle qualité et détection des retards.</p>
+            </div>
+            <dl class="couches-projet">
+              <div><dt>Interface</dt><dd>Angular 22 (composants standalone, signals) en TypeScript ; l'ancienne interface Thymeleaf reste servie par le back-end</dd></div>
+              <div><dt>Logique</dt><dd>Spring Boot 4.1 (Java 21), API REST, Spring Security avec 4 rôles, DTO validés, exceptions métier centralisées</dd></div>
+              <div><dt>Données</dt><dd>Spring Data JPA, base H2 ; les entités ne sont jamais exposées</dd></div>
+            </dl>
+            <details class="projet__detail">
+              <summary><svg class="icone" aria-hidden="true"><use href="#i-plus"/></svg>Voir le workflow, les fonctions et les règles métier</summary>
+              <div class="projet__detail-contenu">
+                <div>
+                  <h4 class="sous-titre" id="titre-workflow">Workflow de production</h4>
+                  <!-- Une vraie séquence : les étapes sont numérotées -->
+                  <ol class="workflow" aria-labelledby="titre-workflow">
+                    <li>Coupe</li>
+                    <li>Couture</li>
+                    <li>Finition</li>
+                    <li>Contrôle qualité</li>
+                    <li>Livraison</li>
+                  </ol>
+
+                  <h4 class="sous-titre">Fonctions</h4>
+                  <ul class="liste">
+                    <li>Commandes sur plusieurs lignes (produit, quantité, taille, couleur, prix), avec recherche, filtres par statut et par priorité, et pagination.</li>
+                    <li>Tableau de bord, liste des commandes en retard, statistiques par statut et par priorité.</li>
+                    <li>Clients et produits : recherche, création, modification et suppression protégée.</li>
+                    <li>Quatre rôles (administrateur, responsable, opérateur, consultation) : l'interface n'affiche que les actions autorisées.</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 class="sous-titre">Règles métier, appliquées côté serveur</h4>
+                  <ul class="liste">
+                    <li>Les étapes de production s'enchaînent dans l'ordre.</li>
+                    <li>La quantité traitée à une étape ne peut dépasser ni la quantité commandée, ni celle de l'étape précédente.</li>
+                    <li>Une commande n'est livrée que si elle est conforme et que sa production est terminée.</li>
+                    <li>Une commande livrée ou annulée ne peut plus être modifiée ; elle ne peut être supprimée qu'avant le démarrage de la production.</li>
+                  </ul>
+                </div>
               </div>
             </details>
           </article>
@@ -304,48 +358,6 @@
                     <li>Pénalité de répétition et tirage au sort entre coups de même valeur, pour des parties variées.</li>
                     <li>Messages JSON entre les deux PC, avec vérification de l'état du plateau à chaque coup.</li>
                     <li>Réseau dans un fil séparé pour ne pas figer l'affichage.</li>
-                  </ul>
-                </div>
-              </div>
-            </details>
-          </article>
-
-          <article class="projet" aria-labelledby="titre-textile">
-            <div class="projet__intro">
-              <h3 class="projet__titre" id="titre-textile">Gestion de commandes textile</h3>
-              <p class="projet__contexte">
-                <span>Projet Framework Java, <time datetime="2026">2026</time></span>
-                <span class="prive"><svg class="icone" aria-hidden="true"><use href="#i-lock"/></svg>Dépôt privé</span>
-              </p>
-              <p class="projet__resume">Suivi des commandes d'une entreprise textile, de la prise en charge à la livraison.</p>
-            </div>
-            <dl class="couches-projet">
-              <div><dt>Interface</dt><dd>Thymeleaf et API REST, qui partagent la même couche métier</dd></div>
-              <div><dt>Logique</dt><dd>Spring Boot, Spring Security avec 4 rôles, DTO validés, exceptions métier centralisées</dd></div>
-              <div><dt>Données</dt><dd>JPA, base H2 ; les entités ne sont jamais exposées</dd></div>
-            </dl>
-            <details class="projet__detail">
-              <summary><svg class="icone" aria-hidden="true"><use href="#i-plus"/></svg>Voir le workflow et les règles métier</summary>
-              <div class="projet__detail-contenu">
-                <div>
-                  <h4 class="sous-titre" id="titre-workflow">Workflow de production</h4>
-                  <!-- Une vraie séquence : les étapes sont numérotées -->
-                  <ol class="workflow" aria-labelledby="titre-workflow">
-                    <li>Commande</li>
-                    <li>Coupe</li>
-                    <li>Couture</li>
-                    <li>Finition</li>
-                    <li>Contrôle qualité</li>
-                    <li>Livraison</li>
-                  </ol>
-                </div>
-                <div>
-                  <h4 class="sous-titre">Règles métier</h4>
-                  <ul class="liste">
-                    <li>Impossible de livrer une commande non conforme ou de modifier une commande livrée.</li>
-                    <li>Priorités et gestion des retards.</li>
-                    <li>Rôles : ADMIN, MANAGER, OPERATOR, USER.</li>
-                    <li>Pagination, tri et filtres.</li>
                   </ul>
                 </div>
               </div>
@@ -404,7 +416,7 @@
               <h3 class="couche__nom">Interface</h3>
             </div>
             <ul class="couche__liste">
-              <li>HTML</li><li>CSS</li><li>JavaScript</li><li>React.js</li><li>Thymeleaf</li><li>Bootstrap 5</li>
+              <li>HTML</li><li>CSS</li><li>JavaScript</li><li>TypeScript</li><li>Angular</li><li>React.js</li><li>Thymeleaf</li><li>Bootstrap 5</li>
               <li>React Native (Expo)</li><li>Android (Java)</li>
             </ul>
           </div>

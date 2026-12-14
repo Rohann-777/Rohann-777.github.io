@@ -872,6 +872,8 @@ small { font-size: var(--t-14); }
   margin-inline: 0.625rem;
   background: var(--filet-fort);
 }
+/* Un sous-titre placé après la frise (ex. « Fonctions ») garde de l'air */
+.workflow + .sous-titre { margin-top: 2rem; }
 
 /* ---------- Compétences, rangées par couche ---------- */
 .couches { border-top: 1px solid var(--filet-fort); }
