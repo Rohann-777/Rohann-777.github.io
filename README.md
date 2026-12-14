@@ -34,7 +34,6 @@ assets/fonts/               Inter (licence OFL, fichier LICENSE-inter.txt)
 assets/img/favicon.svg      icône de l'onglet
 assets/img/pharmagest/      captures d'écran de PharmaGest (format WebP)
 assets/cv/                  CV téléchargeable
-_sauvegarde-avant-refonte/  ancienne version du site (à supprimer quand la nouvelle convient)
 ```
 
 ## Mettre à jour le contenu
@@ -79,5 +78,5 @@ Les icônes (style Lucide, licence ISC) sont regroupées au début de `index.htm
 2. Y envoyer `index.html`, `assets/` et ce `README.md`.
 3. Dans le dépôt : Settings > Pages > Source : « Deploy from a branch », branche `main`, dossier `/ (root)`.
 
-Ne pas envoyer les fichiers qui ne servent pas au site : captures PNG, ancien nom du CV,
-dossier `_sauvegarde-avant-refonte/` et dossier `.claude/`.
+Ne pas envoyer les fichiers qui ne servent pas au site : PDF et PNG déposés à la racine
+et dossier `.claude/`. Le fichier `.gitignore` les exclut déjà automatiquement.

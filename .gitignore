@@ -4,9 +4,6 @@
 /.claude/
 /skills-lock.json
 
-# Ancienne version du site, gardée en local
-/_sauvegarde-avant-refonte/
-
-# Fichiers d'origine (le site utilise leurs copies dans assets/)
+# Fichiers d'origine déposés à la racine (le site utilise leurs copies dans assets/)
 /*.png
 /CV *.pdf
