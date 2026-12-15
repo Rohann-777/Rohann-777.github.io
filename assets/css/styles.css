@@ -1416,14 +1416,76 @@ small { font-size: var(--t-14); }
   padding-top: 2rem;
   border-top: 1px solid var(--filet);
 }
+/* Icône d'un moyen de contact, dans un carré aux coins arrondis */
+.contact__icone {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid var(--filet-fort);
+  border-radius: 12px;
+  background: var(--voile);
+  color: var(--texte);
+  transition:
+    color var(--moyen) ease,
+    border-color var(--moyen) ease,
+    box-shadow var(--moyen) ease,
+    transform var(--moyen) var(--ease-out);
+}
+.contact__icone .icone { width: 1.35rem; height: 1.35rem; }
+
+/* L'enveloppe de l'e-mail : plus grande et en bleu, comme l'adresse qu'elle accompagne */
+.contact__icone--grande {
+  width: clamp(3rem, 5.5vw, 4.75rem);
+  height: clamp(3rem, 5.5vw, 4.75rem);
+  border-color: color-mix(in srgb, var(--bleu) 55%, transparent);
+  border-radius: clamp(12px, 1.4vw, 18px);
+  background: color-mix(in srgb, var(--bleu) 8%, transparent);
+  color: var(--bleu);
+  box-shadow: 0 0 28px color-mix(in srgb, var(--bleu) 22%, transparent);
+}
+.contact__icone--grande .icone { width: 45%; height: 45%; }
+
+/* Sur téléphone : l'enveloppe à gauche, l'adresse à côté, le bouton « Copier » dessous */
+@media (max-width: 47.99rem) {
+  .contact__mail {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 0.75rem 1rem;
+  }
+  .contact__icone--grande { grid-row: span 2; align-self: start; }
+  .contact__adresse { font-size: clamp(1.25rem, 5.6vw, 1.625rem); }
+  .contact__mail .copier { justify-self: start; }
+}
+
+/* Une ligne de contact : icône + libellé, entièrement cliquable */
+.contact__lien {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: var(--texte);
+  text-decoration: none;
+}
 .contact__type {
   display: block;
   color: var(--texte-doux);
   font-size: var(--t-14);
 }
-.contact__autres a {
+.contact__valeur {
+  display: block;
   font-size: var(--t-21);
-  text-decoration: none;
+  transition: color var(--rapide) ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .contact__lien:hover .contact__icone {
+    border-color: var(--bleu);
+    color: var(--bleu);
+    box-shadow: 0 0 22px color-mix(in srgb, var(--bleu) 30%, transparent);
+    transform: translateY(-2px);
+  }
+  .contact__lien:hover .contact__valeur { color: var(--bleu-vif); }
 }
 
 /* Bouton « Copier » : l'icône de copie laisse place à une coche */
@@ -1522,7 +1584,6 @@ small { font-size: var(--t-14); }
 
   .lien-cv:hover .lien-cv__icone { transform: translateY(3px); }
   .contact__adresse:hover { color: var(--bleu-vif); }
-  .contact__autres a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
   .pied__haut:hover { color: var(--texte); }
   .pied__haut:hover .icone { transform: translateY(-3px); }
 }
