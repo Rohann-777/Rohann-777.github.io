@@ -1189,8 +1189,19 @@ small { font-size: var(--t-14); }
   border-color: var(--bleu);
   background: color-mix(in srgb, var(--bleu) 35%, var(--fond));
 }
-/* Les rangées hors pile s'alignent sur le texte des autres */
-.couche--hors-pile .couche__tete { padding-left: calc(2.25rem + 1.25rem); }
+/* Rangées hors pile : une icône au trait, de la même largeur que la mini-pile,
+   pour que tous les titres restent alignés */
+.couche__icone {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1.5px solid var(--filet-fort);
+  border-radius: 8px;
+  color: var(--texte-doux);
+}
+.couche__icone .icone { width: 1.2rem; height: 1.2rem; }
 
 @media (min-width: 64rem) {
   .couche {
