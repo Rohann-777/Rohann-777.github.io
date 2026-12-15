@@ -35,6 +35,8 @@ assets/fonts/               Inter (licence OFL, fichier LICENSE-inter.txt)
 assets/img/favicon.svg      icône de l'onglet
 assets/img/pharmagest/      captures d'écran de PharmaGest (format WebP)
 assets/img/zaitra/          captures d'écran de Zaitra (format WebP)
+assets/img/garero/          captures d'écran de Garer'o (format WebP)
+assets/img/tsenantsika/     captures d'écran de TSENAN'TSIKA (format WebP)
 assets/cv/                  CV téléchargeable
 ```
 

@@ -727,7 +727,12 @@ small { font-size: var(--t-14); }
 @media (min-width: 48rem) {
   .ecrans { grid-template-columns: 1fr 1fr; }
   .capture--grande { grid-column: 1 / -1; }
+  /* Écran web + écran de téléphone côte à côte : le téléphone prend une colonne étroite */
+  .ecrans--mobile { grid-template-columns: 5fr 2fr; align-items: start; }
+  .ecrans--mobile .capture--grande { grid-column: auto; }
 }
+/* Une capture de téléphone ne doit jamais s'étirer sur toute la largeur */
+.capture--mobile { max-width: 15rem; }
 .capture__lien {
   position: relative;
   display: block;

@@ -384,47 +384,82 @@
               </div>
             </article>
 
-            <!-- 03. Jeu en Python (source : README du projet) -->
-            <article class="panneau" aria-labelledby="titre-policiers" data-nom="Policiers et Voleur">
+            <!-- 03. Garer'o (dépôt GitHub « Garer-o », public) ;
+                 contenu vérifié dans le README, le pom.xml, le package.json et le code du projet. -->
+            <article class="panneau" aria-labelledby="titre-garero" data-nom="Garer’o">
               <div class="panneau__corps">
                 <div class="panneau__texte">
                   <span class="panneau__numero" aria-hidden="true">03</span>
-                  <h3 class="panneau__titre" id="titre-policiers">Policiers et Voleur</h3>
+                  <h3 class="panneau__titre" id="titre-garero">Garer’o</h3>
                   <p class="projet__contexte">
-                    <span>Intelligence artificielle, semestre 5</span>
-                    <span class="prive"><svg class="icone" aria-hidden="true"><use href="#i-lock"/></svg>Dépôt privé</span>
+                    <span>Application web, <time datetime="2026">2026</time></span>
+                    <a class="projet__depot" href="https://github.com/Rohann-777/Garer-o" target="_blank" rel="noopener">
+                      <svg class="icone" aria-hidden="true"><use href="#i-github"/></svg>Voir le code sur GitHub<svg class="icone icone--petite" aria-hidden="true"><use href="#i-external"/></svg>
+                      <span class="visuellement-cache">(nouvel onglet)</span>
+                    </a>
                   </p>
-                  <p class="panneau__resume">Deux intelligences artificielles qui s'affrontent : trois policiers poursuivent un voleur sur un plateau de 21 intersections. Aucun humain ne joue, chaque camp est piloté par son propre algorithme minimax, sur deux ordinateurs reliés en réseau.</p>
+                  <p class="panneau__resume">Gestion d'un parking privé : places, réservations, abonnements, entrées et sorties, avec attribution automatique des places et calcul automatique du tarif.</p>
+                  <dl class="couches-projet">
+                    <div><dt>Interface</dt><dd>Angular 21 en TypeScript, qui consomme l'API REST ; une interface Thymeleaf est aussi servie par le back-end</dd></div>
+                    <div><dt>Logique</dt><dd>Spring Boot 4.1 (Java 21), API REST, Spring Security avec 4 rôles, mots de passe hachés avec BCrypt, exceptions métier et codes HTTP précis</dd></div>
+                    <div><dt>Données</dt><dd>Spring Data JPA, MySQL</dd></div>
+                  </dl>
                   <details class="projet__detail">
-                    <summary><svg class="icone" aria-hidden="true"><use href="#i-plus"/></svg>Voir les règles et l'intelligence artificielle</summary>
+                    <summary><svg class="icone" aria-hidden="true"><use href="#i-plus"/></svg>Voir les fonctions et les règles métier</summary>
                     <div class="projet__detail-contenu">
                       <div>
-                        <h4 class="sous-titre">Règles du jeu</h4>
+                        <h4 class="sous-titre">Fonctions</h4>
                         <ul class="liste">
-                          <li>Le voleur gagne s'il revient sur sa base (l'intersection 10).</li>
-                          <li>Les policiers gagnent s'ils bloquent toutes ses sorties : pas de capture au contact.</li>
-                          <li>À chaque tour, le voleur bouge, puis un seul policier.</li>
-                          <li>Partie nulle au bout de 150 tours.</li>
+                          <li>Plan du parking : places libres et occupation, zone par zone.</li>
+                          <li>Véhicules, réservations sur un créneau, abonnements (souscrire, renouveler, résilier).</li>
+                          <li>Borne d'entrée et de sortie ; paiements avec reçus et factures, remboursements par l'administrateur.</li>
+                          <li>Dépôt et vérification des justificatifs PMR.</li>
+                          <li>Tableau de bord : occupation par type de place, chiffre d'affaires par type et suivi des zones.</li>
+                          <li>Quatre rôles : administrateur, borne, client VIP et client standard.</li>
                         </ul>
                       </div>
                       <div>
-                        <h4 class="sous-titre">Intelligence artificielle et réseau</h4>
+                        <h4 class="sous-titre">Règles métier, appliquées côté serveur</h4>
                         <ul class="liste">
-                          <li>Deux fonctions d'évaluation distinctes : le voleur combine sa distance à la base (parcours en largeur) et ses sorties libres ; les policiers réduisent ses sorties.</li>
-                          <li>Pénalité de répétition et tirage au sort entre coups de même valeur, pour des parties variées.</li>
-                          <li>Messages JSON entre les deux PC, avec vérification de l'état du plateau à chaque coup.</li>
-                          <li>Réseau dans un fil séparé pour ne pas figer l'affichage.</li>
+                          <li>Attribution automatique de la place, à l'entrée comme à la réservation : d'abord le type prioritaire du véhicule (PMR avec justificatif vérifié, puis abonné, VIP, standard), sinon des règles de substitution.</li>
+                          <li>Une place de substitution n'est jamais facturée plus cher qu'une place standard ; une place PMR reste toujours disponible pour les ayants droit.</li>
+                          <li>Tarif selon la durée, la zone, le type d'utilisateur, le véhicule et l'abonnement : franchise, tarif minimum, forfait journalier, majorations de nuit et de week-end, pénalités de dépassement.</li>
+                          <li>Erreurs explicites : 409 en cas de conflit (place déjà prise, chevauchement), 422 quand une règle métier refuse l'opération.</li>
+                          <li>Tests automatisés sur le back-end et le front-end.</li>
                         </ul>
                       </div>
                     </div>
                   </details>
                 </div>
+
+                <!-- Captures d'écran de Garer'o. Un clic les agrandit. -->
                 <div class="panneau__visuel">
-                  <dl class="couches-projet couches-projet--grand">
-                    <div><dt>Interface</dt><dd>Pygame : menu, écran d'attente, partie et fin de partie</dd></div>
-                    <div><dt>Logique</dt><dd>Deux minimax indépendants, parcours en largeur, réseau local avec messages JSON et threads</dd></div>
-                    <div><dt>Données</dt><dd>Plateau en graphe de 21 intersections, état de la partie dans un tuple de 4 nombres</dd></div>
-                  </dl>
+                  <div class="ecrans">
+                    <figure class="capture capture--grande">
+                      <a class="capture__lien" href="assets/img/garero/tableau-de-bord.webp" aria-label="Agrandir la capture du tableau de bord">
+                        <img src="assets/img/garero/tableau-de-bord.webp" width="1346" height="648" loading="lazy" decoding="async"
+                             alt="Tableau de bord de Garer'o : taux d'occupation, véhicules présents, chiffre d'affaires, entrées, durée moyenne, occupation par type de place, chiffre d'affaires par type et tableau des zones.">
+                        <span class="capture__zoom" aria-hidden="true"><svg class="icone"><use href="#i-expand"/></svg></span>
+                      </a>
+                      <figcaption>Tableau de bord : occupation, chiffre d'affaires par type et suivi des zones sur une période.</figcaption>
+                    </figure>
+                    <figure class="capture">
+                      <a class="capture__lien" href="assets/img/garero/connexion.webp" aria-label="Agrandir la capture de la page de connexion">
+                        <img src="assets/img/garero/connexion.webp" width="1303" height="600" loading="lazy" decoding="async"
+                             alt="Page de connexion de Garer'o, avec une illustration de parking vu du dessus et le slogan « Trouvez votre place, sans tourner en rond ».">
+                        <span class="capture__zoom" aria-hidden="true"><svg class="icone"><use href="#i-expand"/></svg></span>
+                      </a>
+                      <figcaption>Connexion : « Trouvez votre place, sans tourner en rond ».</figcaption>
+                    </figure>
+                    <figure class="capture">
+                      <a class="capture__lien" href="assets/img/garero/accueil.webp" aria-label="Agrandir la capture de l'accueil administrateur">
+                        <img src="assets/img/garero/accueil.webp" width="1365" height="649" loading="lazy" decoding="async"
+                             alt="Accueil de l'administrateur dans Garer'o : menu latéral par espace et raccourcis vers le plan du parking, les véhicules, les réservations, les abonnements, les paiements, la borne, les zones, les places et les tarifs.">
+                        <span class="capture__zoom" aria-hidden="true"><svg class="icone"><use href="#i-expand"/></svg></span>
+                      </a>
+                      <figcaption>Accueil de l'administrateur : un raccourci par fonction, menu rangé par espace.</figcaption>
+                    </figure>
+                  </div>
                 </div>
               </div>
             </article>
@@ -443,24 +478,45 @@
                     </a>
                   </p>
                   <p class="panneau__resume">Système d'information qui surveille, en temps quasi réel, les prix des produits alimentaires de première nécessité à Madagascar.</p>
+                  <dl class="couches-projet">
+                    <div><dt>Interface</dt><dd>React (Vite) pour le web, React Native (Expo) pour le mobile</dd></div>
+                    <div><dt>Logique</dt><dd>Python 3, FastAPI, authentification JWT, mots de passe hachés avec bcrypt, export PDF avec fpdf2</dd></div>
+                    <div><dt>Données</dt><dd>PostgreSQL, ORM SQLAlchemy</dd></div>
+                  </dl>
                   <details class="projet__detail">
                     <summary><svg class="icone" aria-hidden="true"><use href="#i-plus"/></svg>Voir les fonctions</summary>
                     <div class="projet__detail-contenu">
                       <ul class="liste">
                         <li>Collecte des prix sur le terrain par des agents affectés à des villes pilotes.</li>
-                        <li>Détection automatique des variations de prix anormales.</li>
+                        <li>Détection automatique des variations de prix anormales : une alerte se déclenche au-delà de 20 % d'écart avec la moyenne.</li>
+                        <li>Surveillance des doublons de saisie, détectés par l'algorithme de Rabin-Karp.</li>
                         <li>Calcul d'itinéraires d'approvisionnement optimaux.</li>
                         <li>Tableau de bord destiné aux analystes du ministère et aux citoyens.</li>
                       </ul>
                     </div>
                   </details>
                 </div>
+
+                <!-- Captures de TSENAN'TSIKA : l'écran mobile (vertical) à côté de l'écran web. Un clic les agrandit. -->
                 <div class="panneau__visuel">
-                  <dl class="couches-projet couches-projet--grand">
-                    <div><dt>Interface</dt><dd>React (Vite) pour le web, React Native (Expo) pour le mobile</dd></div>
-                    <div><dt>Logique</dt><dd>Python 3, FastAPI, authentification JWT, mots de passe hachés avec bcrypt, export PDF avec fpdf2</dd></div>
-                    <div><dt>Données</dt><dd>PostgreSQL, ORM SQLAlchemy</dd></div>
-                  </dl>
+                  <div class="ecrans ecrans--mobile">
+                    <figure class="capture capture--grande">
+                      <a class="capture__lien" href="assets/img/tsenantsika/doublons.webp" aria-label="Agrandir la capture de la surveillance des doublons">
+                        <img src="assets/img/tsenantsika/doublons.webp" width="624" height="524" loading="lazy" decoding="async"
+                             alt="Écran web de surveillance des doublons de TSENAN'TSIKA : nombre de doublons sur 30 jours, agents avec le plus de doublons détectés et liste des soumissions par date, produit, ville, prix et agent.">
+                        <span class="capture__zoom" aria-hidden="true"><svg class="icone"><use href="#i-expand"/></svg></span>
+                      </a>
+                      <figcaption>Surveillance des doublons, détectés par l'algorithme de Rabin-Karp.</figcaption>
+                    </figure>
+                    <figure class="capture capture--mobile">
+                      <a class="capture__lien" href="assets/img/tsenantsika/saisie-mobile.webp" aria-label="Agrandir la capture de la saisie d'un prix sur mobile">
+                        <img src="assets/img/tsenantsika/saisie-mobile.webp" width="399" height="813" loading="lazy" decoding="async"
+                             alt="Application mobile de TSENAN'TSIKA : un agent saisit le prix du riz à Antananarivo, et une alerte signale une variation de plus de 20 % par rapport à la moyenne.">
+                        <span class="capture__zoom" aria-hidden="true"><svg class="icone"><use href="#i-expand"/></svg></span>
+                      </a>
+                      <figcaption>Saisie d'un prix sur mobile, avec alerte en cas de variation anormale.</figcaption>
+                    </figure>
+                  </div>
                 </div>
               </div>
             </article>
