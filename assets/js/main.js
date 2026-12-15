@@ -202,6 +202,36 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ---------------------------------------------------------------
+  // 7 ter. Parcours : la bande lumineuse se remplit au fil du défilement
+  //    La « lumière » avance au niveau d'une ligne placée aux 2/3 de l'écran :
+  //    chaque segment se remplit quand elle le traverse, chaque cercle s'allume
+  //    quand elle l'atteint. Sans animation, tout reste allumé (voir le CSS).
+  // ---------------------------------------------------------------
+  const etapes = Array.from(document.querySelectorAll(".etape"));
+  if (etapes.length && !mouvementReduit.matches) {
+    racine.classList.add("parcours-anime");
+    let attenteParcours = 0;
+
+    function majParcours() {
+      attenteParcours = 0;
+      const ligne = window.innerHeight * 0.66;
+      etapes.forEach((etape) => {
+        const noeud = etape.querySelector(".etape__noeud").getBoundingClientRect();
+        const lien = etape.querySelector(".etape__lien").getBoundingClientRect();
+        etape.classList.toggle("est-atteinte", ligne >= noeud.top + noeud.height / 2);
+        const part = lien.height ? (ligne - lien.top) / lien.height : 0;
+        etape.style.setProperty("--remplissage", Math.max(0, Math.min(1, part)).toFixed(3));
+      });
+    }
+
+    window.addEventListener("scroll", () => {
+      if (!attenteParcours) attenteParcours = requestAnimationFrame(majParcours);
+    }, { passive: true });
+    window.addEventListener("resize", majParcours);
+    majParcours();
+  }
+
+  // ---------------------------------------------------------------
   // 8. Projets : galerie horizontale pilotée par le défilement
   //    En faisant défiler la page vers le bas, la scène reste fixée à l'écran
   //    et les projets glissent de droite à gauche. Activée seulement sur grand

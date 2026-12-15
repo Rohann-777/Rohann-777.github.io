@@ -460,13 +460,6 @@ small { font-size: var(--t-14); }
 }
 .scene-3d--active .scene-3d__toile { opacity: 1; }
 
-.scene-3d__legende {
-  max-width: 44ch;
-  margin-top: 0.5rem;
-  color: var(--texte-doux);
-  font-size: var(--t-14);
-}
-
 /* Version de secours sans WebGL : trois plaques en perspective isométrique (CSS) */
 .scene-3d__repli {
   position: absolute;
@@ -1204,21 +1197,119 @@ small { font-size: var(--t-14); }
   .couche__liste { grid-column: 4 / -1; }
 }
 
-/* ---------- Parcours ---------- */
-.parcours { border-top: 1px solid var(--filet-fort); }
+/* ---------- Parcours : frise avec icônes et bande lumineuse ----------
+   Chaque étape a un cercle (son icône). Un segment de bande relie chaque cercle au suivant.
+   main.js remplit les segments au fil du défilement (--remplissage, de 0 à 1) et allume
+   les cercles atteints (.est-atteinte). Sans JavaScript ou sans animation : tout est allumé. */
+.parcours {
+  --noeud: 3rem;                         /* diamètre des cercles */
+  --x-noeud: calc(var(--noeud) / 2);     /* position horizontale du centre des cercles */
+  --pad: 1.5rem;                         /* espace au-dessus et au-dessous de chaque étape */
+}
 
 .etape {
+  position: relative;
   display: grid;
-  gap: 0.5rem 1.5rem;
-  padding-block: 1.75rem;
-  border-bottom: 1px solid var(--filet);
+  grid-template-columns: var(--noeud) minmax(0, 1fr);
+  grid-template-areas:
+    "noeud date"
+    "noeud corps"
+    "noeud statut";
+  align-items: start;
+  gap: 0.5rem 1.25rem;
+  padding-block: var(--pad);
 }
+
+/* Le cercle de l'étape, avec son icône */
+.etape__noeud {
+  grid-area: noeud;
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--noeud);
+  height: var(--noeud);
+  border: 1px solid var(--filet-fort);
+  border-radius: 50%;
+  background: var(--fond);
+  color: var(--texte-doux);
+  transition:
+    border-color 500ms ease,
+    color 500ms ease,
+    box-shadow 500ms ease,
+    transform var(--moyen) var(--ease-out);
+}
+.etape__noeud .icone { width: 1.3rem; height: 1.3rem; }
+
+/* Cercle allumé : bordure et icône bleues, halo doux */
+:root:not(.parcours-anime) .etape__noeud,
+.etape.est-atteinte .etape__noeud {
+  border-color: color-mix(in srgb, var(--bleu) 75%, transparent);
+  color: var(--bleu);
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, var(--bleu) 12%, transparent),
+    0 0 22px color-mix(in srgb, var(--bleu) 35%, transparent);
+}
+
+/* Étape en cours : cercle plein, entouré d'une onde qui pulse */
+.etape--actuelle .etape__noeud,
+.etape--actuelle.est-atteinte .etape__noeud {
+  border-color: var(--bleu);
+  background: var(--bleu);
+  color: var(--sur-bleu);
+}
+.etape--actuelle .etape__noeud::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  animation: onde 2.6s var(--ease-out) infinite;
+}
+@keyframes onde {
+  0%        { box-shadow: 0 0 0 0 color-mix(in srgb, var(--bleu) 55%, transparent); }
+  70%, 100% { box-shadow: 0 0 0 14px transparent; }
+}
+
+/* Le segment qui relie ce cercle au suivant : un rail discret... */
+.etape__lien {
+  position: absolute;
+  top: calc(var(--pad) + var(--noeud));
+  bottom: calc(-1 * var(--pad));
+  left: calc(var(--x-noeud) - 1px);
+  width: 2px;
+  border-radius: 2px;
+  background: var(--filet);
+}
+.etape:last-child .etape__lien { display: none; }
+
+/* ...et la bande lumineuse qui le remplit, avec un reflet qui coule vers le bas */
+.etape__lien i {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, var(--bleu) 0%, var(--bleu-vif) 50%, var(--bleu) 100%);
+  background-size: 100% 200%;
+  box-shadow:
+    0 0 6px color-mix(in srgb, var(--bleu) 80%, transparent),
+    0 0 16px color-mix(in srgb, var(--bleu) 40%, transparent);
+  transform: scaleY(var(--remplissage, 1));
+  transform-origin: top;
+  transition: transform 180ms linear;
+  animation: courant 2.8s linear infinite;
+}
+.parcours-anime .etape__lien i { transform: scaleY(var(--remplissage, 0)); }
+@keyframes courant {
+  to { background-position: 0 200%; }
+}
+
 .etape__date {
+  grid-area: date;
   font-size: var(--t-28);
   font-weight: 700;
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
 }
+.etape__corps { grid-area: corps; }
 .etape__corps h3 {
   font-size: var(--t-21);
   font-weight: 600;
@@ -1231,6 +1322,7 @@ small { font-size: var(--t-14); }
 }
 /* « En cours » : en bleu, comme tout ce qui est actif */
 .etape__statut {
+  grid-area: statut;
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -1238,15 +1330,23 @@ small { font-size: var(--t-14); }
   font-size: var(--t-14);
   font-weight: 600;
 }
+
+@media (hover: hover) and (pointer: fine) {
+  .etape:hover .etape__noeud { transform: scale(1.06); }
+}
+
+/* Grand écran : la date à gauche, la frise au milieu, le texte à droite */
 @media (min-width: 64rem) {
+  .parcours { --x-noeud: calc(11rem + 2rem + var(--noeud) / 2); }
   .etape {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: var(--gouttiere);
-    align-items: baseline;
+    grid-template-columns: 11rem var(--noeud) minmax(0, 1fr) auto;
+    grid-template-areas: "date noeud corps statut";
+    column-gap: 2rem;
   }
-  .etape__date { grid-column: 1 / span 3; }
-  .etape__corps { grid-column: 4 / span 7; }
-  .etape__statut { grid-column: 11 / -1; justify-self: end; }
+  /* Petits décalages pour aligner la date et le titre sur le centre du cercle */
+  .etape__date { padding-top: 0.55rem; }
+  .etape__corps { padding-top: 0.7rem; }
+  .etape__statut { padding-top: 0.95rem; justify-self: end; }
 }
 
 /* Lien de téléchargement du CV, en grand */

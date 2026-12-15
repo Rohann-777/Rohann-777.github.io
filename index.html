@@ -101,6 +101,11 @@
     <symbol id="t-serveur" viewBox="0 0 24 24"><rect width="20" height="8" x="2" y="2" rx="2"/><rect width="20" height="8" x="2" y="14" rx="2"/><path d="M6 6h.01"/><path d="M6 18h.01"/></symbol>
     <symbol id="t-sql" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></symbol>
     <symbol id="t-tests" viewBox="0 0 24 24"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></symbol>
+    <!-- Icônes du parcours (style Lucide, licence ISC) -->
+    <symbol id="i-diplome" viewBox="0 0 24 24"><path d="M21.42 10.92a1 1 0 0 0-.02-1.84L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.83l8.57 3.91a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol>
+    <symbol id="i-medaille" viewBox="0 0 24 24"><path d="m15.48 12.89 1.51 8.53a.5.5 0 0 1-.81.47l-3.58-2.69a1 1 0 0 0-1.2 0l-3.59 2.69a.5.5 0 0 1-.81-.47l1.51-8.53"/><circle cx="12" cy="8" r="6"/></symbol>
+    <symbol id="i-langues" viewBox="0 0 24 24"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></symbol>
+    <symbol id="i-ecole" viewBox="0 0 24 24"><path d="M14 22v-4a2 2 0 1 0-4 0v4"/><path d="m18 10 3.45 1.72a1 1 0 0 1 .55.9V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-7.38a1 1 0 0 1 .55-.9L6 10"/><path d="M18 5v17"/><path d="m4 6 7.1-3.55a2 2 0 0 1 1.8 0L20 6"/><path d="M6 5v17"/><circle cx="12" cy="9" r="2"/></symbol>
   </svg>
 
   <!-- Lien d'évitement : permet aux utilisateurs du clavier de sauter directement au contenu -->
@@ -189,7 +194,6 @@
               </div>
             </div>
           </div>
-          <figcaption class="scene-3d__legende">PharmaGest vu en trois couches : l'interface, les règles métier et le modèle de données.</figcaption>
         </figure>
       </div>
     </section>
@@ -634,8 +638,12 @@
           <p class="section__intro">Ma formation, de la Licence au baccalauréat, et mes diplômes de langue.</p>
         </header>
 
+        <!-- Frise : chaque étape a son icône ; une bande lumineuse relie les étapes
+             et se remplit au fil du défilement (géré par main.js). -->
         <ol class="parcours">
           <li class="etape etape--actuelle">
+            <span class="etape__noeud" aria-hidden="true"><svg class="icone"><use href="#i-diplome"/></svg></span>
+            <span class="etape__lien" aria-hidden="true"><i></i></span>
             <p class="etape__date">2026 – aujourd'hui</p>
             <div class="etape__corps">
               <h3>3<sup>e</sup> année de Licence Informatique, parcours Génie Logiciel</h3>
@@ -644,6 +652,8 @@
             <p class="etape__statut"><span class="dispo__point" aria-hidden="true"></span>En cours</p>
           </li>
           <li class="etape">
+            <span class="etape__noeud" aria-hidden="true"><svg class="icone"><use href="#i-medaille"/></svg></span>
+            <span class="etape__lien" aria-hidden="true"><i></i></span>
             <p class="etape__date">2026</p>
             <div class="etape__corps">
               <h3>DELF B2, diplôme de français</h3>
@@ -651,6 +661,8 @@
             </div>
           </li>
           <li class="etape">
+            <span class="etape__noeud" aria-hidden="true"><svg class="icone"><use href="#i-diplome"/></svg></span>
+            <span class="etape__lien" aria-hidden="true"><i></i></span>
             <p class="etape__date">2025 – 2026</p>
             <div class="etape__corps">
               <h3>2<sup>e</sup> année de Licence SIO, tronc commun</h3>
@@ -658,6 +670,8 @@
             </div>
           </li>
           <li class="etape">
+            <span class="etape__noeud" aria-hidden="true"><svg class="icone"><use href="#i-diplome"/></svg></span>
+            <span class="etape__lien" aria-hidden="true"><i></i></span>
             <p class="etape__date">2024 – 2025</p>
             <div class="etape__corps">
               <h3>1<sup>re</sup> année de Licence SIO, tronc commun</h3>
@@ -665,6 +679,8 @@
             </div>
           </li>
           <li class="etape">
+            <span class="etape__noeud" aria-hidden="true"><svg class="icone"><use href="#i-langues"/></svg></span>
+            <span class="etape__lien" aria-hidden="true"><i></i></span>
             <p class="etape__date">2022 – 2023</p>
             <div class="etape__corps">
               <h3>Formation en anglais et certificat</h3>
@@ -672,6 +688,8 @@
             </div>
           </li>
           <li class="etape">
+            <span class="etape__noeud" aria-hidden="true"><svg class="icone"><use href="#i-ecole"/></svg></span>
+            <span class="etape__lien" aria-hidden="true"><i></i></span>
             <p class="etape__date">2022</p>
             <div class="etape__corps">
               <h3>Baccalauréat série D</h3>
