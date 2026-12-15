@@ -624,49 +624,116 @@ small { font-size: var(--t-14); }
 .couches-projet > div:nth-child(1)::after  { transition-delay: 270ms; }
 .couches-projet > div:nth-child(1)::before { transition-delay: 360ms; }
 
-/* ---------- Étude de cas : PharmaGest ---------- */
-.etude__tete {
+/* ---------- Projets : un « panneau » par projet ----------
+   Mode normal (téléphone, sans JavaScript, animations réduites) : panneaux empilés.
+   Mode galerie (classe .defile--actif posée sur <html> par main.js) : la scène reste
+   fixée à l'écran et la piste glisse de droite à gauche pendant le défilement.
+   main.js fournit à chaque panneau deux variables :
+   --d  : sa position par rapport au centre (-1 à gauche, 0 au centre, 1 à droite) ;
+   --ad : la même valeur sans le signe (0 au centre, 1 hors champ). */
+.defile__piste { border-top: 1px solid var(--filet-fort); }
+
+.panneau { border-bottom: 1px solid var(--filet); }
+
+.panneau__corps {
   display: grid;
-  gap: 1.5rem;
+  gap: 2rem;
+  width: 100%;
+  max-width: var(--largeur-max);
+  margin-inline: auto;
+  padding: clamp(2.5rem, 5vw, 4rem) var(--marge);
 }
-/* Titre du projet principal */
-.etude__titre {
+@media (min-width: 64rem) {
+  .panneau__corps {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gouttiere);
+    align-items: start;
+  }
+  .panneau__texte { grid-column: 1 / span 5; }
+  .panneau__visuel { grid-column: 7 / -1; }
+}
+
+/* Grand numéro du projet, en contour : il donne le rythme de la galerie */
+.panneau__numero {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--filet-fort);
+  user-select: none;
+}
+
+.panneau__titre {
   font-family: var(--police-script);
-  font-size: clamp(2.5rem, 5.5vw, 4.25rem);
+  font-size: clamp(2.125rem, 4.2vw, 3.5rem);
   font-weight: var(--graisse-titre);
   line-height: 1.05;
   letter-spacing: -0.03em;
 }
-.etude__resume {
-  margin-top: 0.625rem;
-  font-size: var(--t-21);
-}
-.etude__meta {
+
+.projet__contexte {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1rem;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin-top: 0.75rem;
   color: var(--texte-doux);
+  font-size: var(--t-14);
 }
-@media (min-width: 64rem) {
-  .etude__tete { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
-  .etude__meta { align-items: flex-end; text-align: right; }
+.prive {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+.prive .icone { width: 0.875rem; height: 0.875rem; }
+
+/* Lien vers un dépôt public, à la place de la mention « Dépôt privé » */
+.projet__depot {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  color: var(--texte);
+  text-decoration: underline;
+  text-decoration-color: var(--bleu);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+  transition: color var(--rapide) ease;
+}
+.projet__depot .icone { width: 0.95rem; height: 0.95rem; }
+.projet__depot .icone--petite { width: 0.8rem; height: 0.8rem; }
+@media (hover: hover) and (pointer: fine) {
+  .projet__depot:hover { color: var(--bleu-vif); }
+}
+
+.panneau__resume {
+  max-width: 52ch;
+  margin-top: 1rem;
+}
+.panneau__texte > .couches-projet { margin-top: 1.75rem; }
+.panneau__texte > .projet__detail { margin-top: 1.5rem; }
+
+/* Les trois couches en grand, comme visuel des projets sans capture d'écran */
+.couches-projet--grand { gap: 1.75rem; }
+.couches-projet--grand > div { grid-template-columns: 6.5rem minmax(0, 1fr); }
+.couches-projet--grand > div::after { bottom: calc(-1.75rem - 0.42em); }
+.couches-projet--grand dd {
+  font-size: clamp(1.25rem, 2vw, 1.625rem);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
 }
 
 /* Captures d'écran : grandes et nettes, sans décor */
 .ecrans {
   display: grid;
-  gap: 2rem var(--gouttiere);
-  margin-top: clamp(2rem, 4vw, 3rem);
+  gap: 1.5rem var(--gouttiere);
 }
 @media (min-width: 48rem) {
   .ecrans { grid-template-columns: 1fr 1fr; }
   .capture--grande { grid-column: 1 / -1; }
-}
-/* Captures dans une fiche projet (Zaitra) : sur toute la largeur de la fiche */
-.projet > .ecrans { margin-top: 0; }
-@media (min-width: 64rem) {
-  .projet > .ecrans { grid-column: 1 / -1; }
 }
 .capture__lien {
   position: relative;
@@ -704,20 +771,7 @@ small { font-size: var(--t-14); }
 .capture__zoom .icone { width: 1.1rem; height: 1.1rem; }
 .capture__lien:focus-visible .capture__zoom { opacity: 1; transform: none; }
 
-.etude__corps {
-  display: grid;
-  gap: 3rem;
-  margin-top: clamp(3rem, 6vw, 4.5rem);
-}
-@media (min-width: 64rem) {
-  .etude__corps {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: var(--gouttiere);
-  }
-  .etude__fonctions { grid-column: 1 / span 5; }
-  .etude__pile { grid-column: 7 / -1; }
-}
-
+/* Contenu des détails (fonctions, règles, workflow) */
 .fonctions li {
   padding-block: 0.875rem;
   border-top: 1px solid var(--filet);
@@ -728,8 +782,6 @@ small { font-size: var(--t-14); }
   color: var(--texte-doux);
 }
 
-.etude__pile .couches-projet { margin-bottom: 2.5rem; }
-
 .regles li {
   display: flex;
   gap: 0.75rem;
@@ -737,78 +789,11 @@ small { font-size: var(--t-14); }
 .regles li + li { margin-top: 0.5rem; }
 .regles .icone { margin-top: 0.15em; color: var(--bleu); }
 
-.etude__doc {
+.panneau__doc {
   margin-top: 2rem;
   padding-top: 1rem;
   border-top: 1px solid var(--filet);
   color: var(--texte-doux);
-}
-
-/* ---------- Index des autres projets ---------- */
-.index-projets {
-  margin-top: clamp(4.5rem, 9vw, 7.5rem);
-  border-top: 1px solid var(--filet-fort);
-}
-
-.projet {
-  display: grid;
-  gap: 1.75rem;
-  padding-block: clamp(2rem, 4vw, 3rem);
-  border-bottom: 1px solid var(--filet);
-}
-
-.projet__titre {
-  font-family: var(--police-script);
-  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
-  font-weight: var(--graisse-titre);
-  line-height: 1.1;
-  letter-spacing: var(--interlettrage-titre);
-}
-.projet__contexte {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1rem;
-  margin-top: 0.625rem;
-  color: var(--texte-doux);
-  font-size: var(--t-14);
-}
-.prive {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-}
-.prive .icone { width: 0.875rem; height: 0.875rem; }
-
-/* Lien vers un dépôt public, à la place de la mention « Dépôt privé » */
-.projet__depot {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-  color: var(--texte);
-  text-decoration: underline;
-  text-decoration-color: var(--bleu);
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 0.2em;
-  transition: color var(--rapide) ease;
-}
-.projet__depot .icone { width: 0.95rem; height: 0.95rem; }
-.projet__depot .icone--petite { width: 0.8rem; height: 0.8rem; }
-@media (hover: hover) and (pointer: fine) {
-  .projet__depot:hover { color: var(--bleu-vif); }
-}
-.projet__resume {
-  max-width: 52ch;
-  margin-top: 1rem;
-}
-
-@media (min-width: 64rem) {
-  .projet {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: var(--gouttiere);
-  }
-  .projet__intro { grid-column: 1 / span 6; }
-  .projet > .couches-projet { grid-column: 8 / -1; align-self: start; padding-top: 0.5rem; }
-  .projet__detail { grid-column: 1 / -1; }
 }
 
 /* Détails dépliables (balise <details> : fonctionne sans JavaScript) */
@@ -837,11 +822,199 @@ small { font-size: var(--t-14); }
 @keyframes deplier {
   from { opacity: 0; transform: translateY(-6px); }
 }
-@media (min-width: 64rem) {
-  .projet__detail-contenu {
+
+/* Sur téléphone (mode normal) : chaque panneau glisse depuis la droite en apparaissant */
+.panneaux-glissent .panneau .panneau__corps {
+  opacity: 0;
+  transform: translateX(48px);
+  transition: opacity 700ms var(--ease-out), transform 900ms var(--ease-out);
+}
+.panneaux-glissent .panneau.est-visible .panneau__corps {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Mode galerie horizontale ---------- */
+.defile--actif .defile { position: relative; }      /* sa hauteur est calculée par main.js */
+
+.defile--actif .defile__scene {
+  position: sticky;
+  top: var(--hauteur-entete-reelle, 4.5rem);
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - var(--hauteur-entete-reelle, 4.5rem));
+  overflow: hidden;
+}
+
+.defile--actif .defile__piste {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  border-top: 0;
+  will-change: transform;
+}
+
+.defile--actif .panneau {
+  display: flex;
+  flex: 0 0 100%;
+  align-items: center;
+  min-width: 0;
+  border-bottom: 0;
+}
+.defile--actif .panneau__corps {
+  align-items: center;
+  padding-block: 1rem;
+  opacity: calc(1 - var(--ad, 0) * 0.7);
+}
+
+/* En galerie, chaque projet doit tenir dans la hauteur de l'écran : texte plus compact */
+.defile--actif .panneau__texte { grid-column: 1 / span 6; }
+.defile--actif .panneau__visuel { grid-column: 7 / -1; }
+.defile--actif .panneau__numero { font-size: clamp(2.25rem, 6vh, 4rem); }
+.defile--actif .panneau__texte > .couches-projet { gap: 0.625rem; margin-top: 1.25rem; }
+.defile--actif .panneau__texte > .couches-projet > div::after { bottom: calc(-0.625rem - 0.42em); }
+.defile--actif .panneau__texte > .couches-projet dd { font-size: 0.9375rem; line-height: 1.45; }
+.defile--actif .panneau__texte > .projet__detail { margin-top: 1.125rem; }
+
+/* Profondeur : le texte avance un peu plus vite, le visuel un peu plus lentement */
+.defile--actif .panneau__texte {
+  transform: translate3d(calc(var(--d, 0) * -5vw), 0, 0);
+}
+.defile--actif .panneau__numero {
+  transform: translate3d(calc(var(--d, 0) * -16vw), 0, 0);
+}
+.defile--actif .panneau__visuel {
+  transform: translate3d(calc(var(--d, 0) * 12vw), 0, 0) scale(calc(1 - var(--ad, 0) * 0.08));
+  transform-origin: left center;
+}
+/* La capture principale se dévoile de gauche à droite quand le projet arrive au centre */
+.defile--actif .capture--grande .capture__lien {
+  clip-path: inset(0 calc(var(--ad, 0) * 45%) 0 0 round 8px);
+}
+
+/* En galerie, la place est comptée : légendes réservées aux lecteurs d'écran */
+.defile--actif .panneau .capture figcaption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.defile--actif .panneau .ecrans { gap: 1rem; }
+
+/* Barre de progression : numéro du projet et un segment par projet */
+.defile__barre[hidden] { display: none; }
+.defile--actif .defile__barre {
+  display: flex;
+  align-items: flex-end;
+  gap: 2rem;
+  width: 100%;
+  max-width: var(--largeur-max);
+  margin-inline: auto;
+  padding: 0 var(--marge) 1.25rem;
+}
+.defile__compteur {
+  min-width: 5.5ch;
+  padding-bottom: 0.3rem;
+  color: var(--texte-doux);
+  font-size: var(--t-14);
+  font-variant-numeric: tabular-nums;
+}
+.defile__compteur strong { color: var(--texte); font-weight: 600; }
+.defile__points {
+  display: flex;
+  flex: 1;
+  gap: 0.375rem;
+  min-width: 0;
+  list-style: none;
+}
+.defile__points li { flex: 1; min-width: 0; }
+.defile__point {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0.75rem 0 0.25rem;
+  border: 0;
+  background: none;
+  color: var(--texte-doux);
+  font: inherit;
+  font-size: var(--t-14);
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  transition: color var(--rapide) ease;
+}
+/* Le rail gris, puis le remplissage bleu qui avance avec le défilement */
+.defile__point::before,
+.defile__point::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 2px;
+}
+.defile__point::before { right: 0; background: var(--filet-fort); }
+.defile__point::after {
+  width: 100%;
+  background: var(--bleu);
+  transform: scaleX(var(--remplissage, 0));
+  transform-origin: left;
+}
+.defile__point[aria-current="true"] { color: var(--texte); }
+@media (hover: hover) and (pointer: fine) {
+  .defile__point:hover { color: var(--texte); }
+}
+
+/* ---------- Panneau latéral des détails (galerie) ---------- */
+.fiche {
+  position: fixed;
+  inset: 0 0 0 auto;           /* collé au bord droit de l'écran */
+  width: min(54rem, 100vw);
+  max-width: none;
+  height: 100vh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid var(--filet-fort);
+  background: var(--fond);
+  color: var(--texte);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.fiche::backdrop { background: rgb(0 0 0 / 0.55); }
+.fiche[open] { animation: fiche-entree 420ms var(--ease-out); }
+.fiche[open]::backdrop { animation: fondu 420ms ease; }
+@keyframes fiche-entree {
+  from { transform: translateX(100%); }
+}
+.fiche__tete {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem clamp(1.25rem, 4vw, 2.5rem);
+  border-bottom: 1px solid var(--filet);
+  background: var(--fond);
+}
+.fiche__titre {
+  font-size: var(--t-21);
+  font-weight: var(--graisse-titre);
+  letter-spacing: var(--interlettrage-titre);
+}
+.fiche__contenu { padding: 0.5rem clamp(1.25rem, 4vw, 2.5rem) 3rem; }
+@media (min-width: 48rem) {
+  .fiche .projet__detail-contenu {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: var(--gouttiere);
+    column-gap: 2.5rem;
   }
+  .fiche .projet__detail-contenu > .liste { grid-column: 1 / -1; }
 }
 
 /* Workflow textile : une vraie séquence, donc des étapes numérotées */
@@ -1162,13 +1335,11 @@ small { font-size: var(--t-14); }
   .nav__lien:hover { color: var(--texte); }
 
   /* Au survol d'un projet, ses couches s'allument des données vers l'interface */
-  .projet:hover .couches-projet > div::before,
-  .etude__pile:hover .couches-projet > div::before {
+  .panneau:hover .couches-projet > div::before {
     border-color: var(--bleu);
     background: var(--bleu);
   }
-  .projet:hover .couches-projet > div::after,
-  .etude__pile:hover .couches-projet > div::after { background: var(--bleu); }
+  .panneau:hover .couches-projet > div::after { background: var(--bleu); }
 
   .projet__detail summary:hover { text-decoration: underline; text-underline-offset: 0.25em; }
 

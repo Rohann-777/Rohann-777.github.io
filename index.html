@@ -147,284 +147,323 @@
       </div>
     </section>
 
-    <!-- ============ PROJETS ============ -->
-    <section class="section" id="projets" aria-labelledby="titre-projets">
+    <!-- ============ PROJETS ============
+         Chaque projet est un « panneau » : le texte à gauche, un visuel à droite
+         (captures d'écran, ou les trois couches du projet quand il n'y a pas de capture).
+         Sur grand écran, main.js transforme la liste en galerie horizontale : en faisant défiler
+         la page vers le bas, les projets glissent de droite à gauche.
+         Sur téléphone, sans JavaScript ou si les animations sont réduites : les panneaux sont empilés. -->
+    <section class="section projets" id="projets" aria-labelledby="titre-projets">
       <div class="conteneur">
         <header class="section__tete">
           <h2 class="section__titre" id="titre-projets">Projets</h2>
           <p class="section__intro">Six projets, du web au mobile. Chacun est décrit par ses trois couches : l'interface, la logique et les données.</p>
         </header>
+      </div>
 
-        <!-- Projet principal : PharmaGest, présenté en étude de cas -->
-        <article class="etude" aria-labelledby="titre-pharmagest">
-          <header class="etude__tete">
-            <div>
-              <h3 class="etude__titre" id="titre-pharmagest">PharmaGest</h3>
-              <p class="etude__resume">Application web de gestion de pharmacie, en Django, réalisée d'après un cahier des charges.</p>
-            </div>
-            <div class="etude__meta">
-              <p>Projet de Licence 3, version 1.0 livrée le 18 novembre 2026</p>
-              <a class="bouton bouton--secondaire" href="https://github.com/Rohann-777/pharmagest" target="_blank" rel="noopener">
-                <svg class="icone" aria-hidden="true"><use href="#i-github"/></svg>
-                Voir le code sur GitHub
-                <svg class="icone icone--petite" aria-hidden="true"><use href="#i-external"/></svg>
-                <span class="visuellement-cache">(nouvel onglet)</span>
-              </a>
-            </div>
-          </header>
+      <div class="defile">
+        <div class="defile__scene">
+          <div class="defile__piste">
 
-          <!-- Captures d'écran. Un clic les agrandit (sans JavaScript, le lien ouvre simplement l'image). -->
-          <div class="ecrans">
-            <figure class="capture capture--grande">
-              <a class="capture__lien" href="assets/img/pharmagest/tableau-de-bord.webp" aria-label="Agrandir la capture du tableau de bord">
-                <img src="assets/img/pharmagest/tableau-de-bord.webp" width="1364" height="647" loading="lazy" decoding="async"
-                     alt="Tableau de bord de PharmaGest : ventes du jour, médicaments sous le seuil d'alerte, lots périmés et péremptions sous 30 jours.">
-                <span class="capture__zoom" aria-hidden="true"><svg class="icone"><use href="#i-expand"/></svg></span>
-              </a>
-              <figcaption>Tableau de bord : ventes du jour, alertes de stock et de péremption.</figcaption>
-            </figure>
-            <figure class="capture">
-              <a class="capture__lien" href="assets/img/pharmagest/rapport-ventes.webp" aria-label="Agrandir la capture du rapport des ventes">
-                <img src="assets/img/pharmagest/rapport-ventes.webp" width="1366" height="648" loading="lazy" decoding="async"
-                     alt="Rapport des ventes de PharmaGest : choix de la période, chiffre d'affaires, panier moyen, graphique par jour et export PDF.">
-                <span class="capture__zoom" aria-hidden="true"><svg class="icone"><use href="#i-expand"/></svg></span>
-              </a>
-              <figcaption>Rapport des ventes par période, avec graphique et export PDF.</figcaption>
-            </figure>
-            <figure class="capture">
-              <a class="capture__lien" href="assets/img/pharmagest/connexion.webp" aria-label="Agrandir la capture de la page de connexion">
-                <img src="assets/img/pharmagest/connexion.webp" width="1364" height="647" loading="lazy" decoding="async"
-                     alt="Page de connexion de PharmaGest avec identifiant et mot de passe.">
-                <span class="capture__zoom" aria-hidden="true"><svg class="icone"><use href="#i-expand"/></svg></span>
-              </a>
-              <figcaption>Page de connexion. L'accès dépend du rôle de chaque utilisateur.</figcaption>
-            </figure>
+            <!-- 01. Projet principal : PharmaGest -->
+            <article class="panneau" aria-labelledby="titre-pharmagest" data-nom="PharmaGest">
+              <div class="panneau__corps">
+                <div class="panneau__texte">
+                  <span class="panneau__numero" aria-hidden="true">01</span>
+                  <h3 class="panneau__titre" id="titre-pharmagest">PharmaGest</h3>
+                  <p class="projet__contexte">
+                    <span>Projet de Licence 3, version 1.0 livrée le <time datetime="2026-11-18">18 novembre 2026</time></span>
+                    <a class="projet__depot" href="https://github.com/Rohann-777/pharmagest" target="_blank" rel="noopener">
+                      <svg class="icone" aria-hidden="true"><use href="#i-github"/></svg>Voir le code sur GitHub<svg class="icone icone--petite" aria-hidden="true"><use href="#i-external"/></svg>
+                      <span class="visuellement-cache">(nouvel onglet)</span>
+                    </a>
+                  </p>
+                  <p class="panneau__resume">Application web de gestion de pharmacie, en Django, réalisée d'après un cahier des charges.</p>
+                  <dl class="couches-projet">
+                    <div><dt>Interface</dt><dd>Bootstrap 5, reçus et rapports PDF avec ReportLab</dd></div>
+                    <div><dt>Logique</dt><dd>Python, Django, rôles et permissions, tests automatisés</dd></div>
+                    <div><dt>Données</dt><dd>SQLite ou PostgreSQL, photos des médicaments avec Pillow</dd></div>
+                  </dl>
+                  <details class="projet__detail">
+                    <summary><svg class="icone" aria-hidden="true"><use href="#i-plus"/></svg>Voir les fonctions et les règles de gestion</summary>
+                    <div class="projet__detail-contenu">
+                      <div>
+                        <h4 class="sous-titre">Fonctions</h4>
+                        <ul class="fonctions">
+                          <li>Catalogue de médicaments avec photos</li>
+                          <li>Stock par lots et règle FEFO<small>Le lot qui expire en premier sort en premier.</small></li>
+                          <li>Fournisseurs, commandes d'achat et réceptions</li>
+                          <li>Caisse avec reçu PDF</li>
+                          <li>Tableau de bord d'alertes<small>Lots périmés, péremptions sous 30 jours, seuils de stock.</small></li>
+                          <li>Rapport des ventes par période<small>Graphiques et export PDF.</small></li>
+                          <li>Rôles et permissions</li>
+                        </ul>
+                      </div>
+                      <div>
+                        <h4 class="sous-titre">12 règles de gestion appliquées et testées, dont</h4>
+                        <ul class="regles">
+                          <li><svg class="icone" aria-hidden="true"><use href="#i-check"/></svg>Le stock n'est jamais négatif.</li>
+                          <li><svg class="icone" aria-hidden="true"><use href="#i-check"/></svg>Une vente n'est comptée qu'une seule fois.</li>
+                          <li><svg class="icone" aria-hidden="true"><use href="#i-check"/></svg>Les transactions sont atomiques.</li>
+                          <li><svg class="icone" aria-hidden="true"><use href="#i-check"/></svg>Les prix historiques sont figés.</li>
+                        </ul>
+                        <p class="panneau__doc">Documentation : dossier de conception (MCD, MLD, UML) et guide d'utilisation.</p>
+                      </div>
+                    </div>
+                  </details>
+                </div>
+
+                <!-- Captures d'écran. Un clic les agrandit (sans JavaScript, le lien ouvre simplement l'image). -->
+                <div class="panneau__visuel">
+                  <div class="ecrans">
+                    <figure class="capture capture--grande">
+                      <a class="capture__lien" href="assets/img/pharmagest/tableau-de-bord.webp" aria-label="Agrandir la capture du tableau de bord">
+                        <img src="assets/img/pharmagest/tableau-de-bord.webp" width="1364" height="647" loading="lazy" decoding="async"
+                             alt="Tableau de bord de PharmaGest : ventes du jour, médicaments sous le seuil d'alerte, lots périmés et péremptions sous 30 jours.">
+                        <span class="capture__zoom" aria-hidden="true"><svg class="icone"><use href="#i-expand"/></svg></span>
+                      </a>
+                      <figcaption>Tableau de bord : ventes du jour, alertes de stock et de péremption.</figcaption>
+                    </figure>
+                    <figure class="capture">
+                      <a class="capture__lien" href="assets/img/pharmagest/rapport-ventes.webp" aria-label="Agrandir la capture du rapport des ventes">
+                        <img src="assets/img/pharmagest/rapport-ventes.webp" width="1366" height="648" loading="lazy" decoding="async"
+                             alt="Rapport des ventes de PharmaGest : choix de la période, chiffre d'affaires, panier moyen, graphique par jour et export PDF.">
+                        <span class="capture__zoom" aria-hidden="true"><svg class="icone"><use href="#i-expand"/></svg></span>
+                      </a>
+                      <figcaption>Rapport des ventes par période, avec graphique et export PDF.</figcaption>
+                    </figure>
+                    <figure class="capture">
+                      <a class="capture__lien" href="assets/img/pharmagest/connexion.webp" aria-label="Agrandir la capture de la page de connexion">
+                        <img src="assets/img/pharmagest/connexion.webp" width="1364" height="647" loading="lazy" decoding="async"
+                             alt="Page de connexion de PharmaGest avec identifiant et mot de passe.">
+                        <span class="capture__zoom" aria-hidden="true"><svg class="icone"><use href="#i-expand"/></svg></span>
+                      </a>
+                      <figcaption>Page de connexion. L'accès dépend du rôle de chaque utilisateur.</figcaption>
+                    </figure>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- 02. Projet transversal (source : CV), dépôt GitHub public -->
+            <article class="panneau" aria-labelledby="titre-tsenantsika" data-nom="TSENAN’TSIKA">
+              <div class="panneau__corps">
+                <div class="panneau__texte">
+                  <span class="panneau__numero" aria-hidden="true">02</span>
+                  <h3 class="panneau__titre" id="titre-tsenantsika">TSENAN’TSIKA</h3>
+                  <p class="projet__contexte">
+                    <span>Projet transversal, <time datetime="2026-05">mai 2026</time></span>
+                    <a class="projet__depot" href="https://github.com/Rohann-777/Tsenan-tsika" target="_blank" rel="noopener">
+                      <svg class="icone" aria-hidden="true"><use href="#i-github"/></svg>Voir le code sur GitHub<svg class="icone icone--petite" aria-hidden="true"><use href="#i-external"/></svg>
+                      <span class="visuellement-cache">(nouvel onglet)</span>
+                    </a>
+                  </p>
+                  <p class="panneau__resume">Système d'information qui surveille, en temps quasi réel, les prix des produits alimentaires de première nécessité à Madagascar.</p>
+                  <details class="projet__detail">
+                    <summary><svg class="icone" aria-hidden="true"><use href="#i-plus"/></svg>Voir les fonctions</summary>
+                    <div class="projet__detail-contenu">
+                      <ul class="liste">
+                        <li>Collecte des prix sur le terrain par des agents affectés à des villes pilotes.</li>
+                        <li>Détection automatique des variations de prix anormales.</li>
+                        <li>Calcul d'itinéraires d'approvisionnement optimaux.</li>
+                        <li>Tableau de bord destiné aux analystes du ministère et aux citoyens.</li>
+                      </ul>
+                    </div>
+                  </details>
+                </div>
+                <div class="panneau__visuel">
+                  <dl class="couches-projet couches-projet--grand">
+                    <div><dt>Interface</dt><dd>React (Vite) pour le web, React Native (Expo) pour le mobile</dd></div>
+                    <div><dt>Logique</dt><dd>Python 3, FastAPI, authentification JWT, mots de passe hachés avec bcrypt, export PDF avec fpdf2</dd></div>
+                    <div><dt>Données</dt><dd>PostgreSQL, ORM SQLAlchemy</dd></div>
+                  </dl>
+                </div>
+              </div>
+            </article>
+
+            <!-- 03. Zaitra, anciennement « Gestion de commandes textile ».
+                 Dépôt GitHub public ; contenu vérifié dans le README et le code du projet. -->
+            <article class="panneau" aria-labelledby="titre-zaitra" data-nom="Zaitra">
+              <div class="panneau__corps">
+                <div class="panneau__texte">
+                  <span class="panneau__numero" aria-hidden="true">03</span>
+                  <h3 class="panneau__titre" id="titre-zaitra">Zaitra</h3>
+                  <p class="projet__contexte">
+                    <span>Projet Framework Java, <time datetime="2026">2026</time></span>
+                    <a class="projet__depot" href="https://github.com/Rohann-777/Zaitra" target="_blank" rel="noopener">
+                      <svg class="icone" aria-hidden="true"><use href="#i-github"/></svg>Voir le code sur GitHub<svg class="icone icone--petite" aria-hidden="true"><use href="#i-external"/></svg>
+                      <span class="visuellement-cache">(nouvel onglet)</span>
+                    </a>
+                  </p>
+                  <p class="panneau__resume">Gestion de production textile : suivi des commandes clients de la coupe à la livraison, avec contrôle des quantités à chaque étape, contrôle qualité et détection des retards.</p>
+                  <dl class="couches-projet">
+                    <div><dt>Interface</dt><dd>Angular 22 (composants standalone, signals) en TypeScript ; l'ancienne interface Thymeleaf reste servie par le back-end</dd></div>
+                    <div><dt>Logique</dt><dd>Spring Boot 4.1 (Java 21), API REST, Spring Security avec 4 rôles, DTO validés, exceptions métier centralisées</dd></div>
+                    <div><dt>Données</dt><dd>Spring Data JPA, base H2 ; les entités ne sont jamais exposées</dd></div>
+                  </dl>
+                  <details class="projet__detail">
+                    <summary><svg class="icone" aria-hidden="true"><use href="#i-plus"/></svg>Voir le workflow, les fonctions et les règles métier</summary>
+                    <div class="projet__detail-contenu">
+                      <div>
+                        <h4 class="sous-titre" id="titre-workflow">Workflow de production</h4>
+                        <!-- Une vraie séquence : les étapes sont numérotées -->
+                        <ol class="workflow" aria-labelledby="titre-workflow">
+                          <li>Coupe</li>
+                          <li>Couture</li>
+                          <li>Finition</li>
+                          <li>Contrôle qualité</li>
+                          <li>Livraison</li>
+                        </ol>
+
+                        <h4 class="sous-titre">Fonctions</h4>
+                        <ul class="liste">
+                          <li>Commandes sur plusieurs lignes (produit, quantité, taille, couleur, prix), avec recherche, filtres par statut et par priorité, et pagination.</li>
+                          <li>Tableau de bord, liste des commandes en retard, statistiques par statut et par priorité.</li>
+                          <li>Clients et produits : recherche, création, modification et suppression protégée.</li>
+                          <li>Quatre rôles (administrateur, responsable, opérateur, consultation) : l'interface n'affiche que les actions autorisées.</li>
+                        </ul>
+                      </div>
+                      <div>
+                        <h4 class="sous-titre">Règles métier, appliquées côté serveur</h4>
+                        <ul class="liste">
+                          <li>Les étapes de production s'enchaînent dans l'ordre.</li>
+                          <li>La quantité traitée à une étape ne peut dépasser ni la quantité commandée, ni celle de l'étape précédente.</li>
+                          <li>Une commande n'est livrée que si elle est conforme et que sa production est terminée.</li>
+                          <li>Une commande livrée ou annulée ne peut plus être modifiée ; elle ne peut être supprimée qu'avant le démarrage de la production.</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </details>
+                </div>
+
+                <!-- Captures d'écran de Zaitra. Un clic les agrandit. -->
+                <div class="panneau__visuel">
+                  <div class="ecrans">
+                    <figure class="capture capture--grande">
+                      <a class="capture__lien" href="assets/img/zaitra/statistiques.webp" aria-label="Agrandir la capture des statistiques de production">
+                        <img src="assets/img/zaitra/statistiques.webp" width="1348" height="638" loading="lazy" decoding="async"
+                             alt="Statistiques de production de Zaitra : nombre de commandes, commandes en retard, part livrée, taux de conformité, commandes par statut et répartition par priorité.">
+                        <span class="capture__zoom" aria-hidden="true"><svg class="icone"><use href="#i-expand"/></svg></span>
+                      </a>
+                      <figcaption>Statistiques de production : retards, conformité, commandes par statut et par priorité.</figcaption>
+                    </figure>
+                    <figure class="capture">
+                      <a class="capture__lien" href="assets/img/zaitra/connexion.webp" aria-label="Agrandir la capture de la page de connexion">
+                        <img src="assets/img/zaitra/connexion.webp" width="1353" height="633" loading="lazy" decoding="async"
+                             alt="Page de connexion de Zaitra, avec la présentation du workflow et les quatre comptes de démonstration.">
+                        <span class="capture__zoom" aria-hidden="true"><svg class="icone"><use href="#i-expand"/></svg></span>
+                      </a>
+                      <figcaption>Connexion, avec un compte de démonstration pour chacun des quatre rôles.</figcaption>
+                    </figure>
+                    <figure class="capture">
+                      <a class="capture__lien" href="assets/img/zaitra/nouvelle-commande.webp" aria-label="Agrandir la capture de création d'une commande">
+                        <img src="assets/img/zaitra/nouvelle-commande.webp" width="1335" height="633" loading="lazy" decoding="async"
+                             alt="Formulaire de nouvelle commande de Zaitra : client, date de livraison, priorité, et lignes de commande avec produit, quantité, taille, couleur et prix.">
+                        <span class="capture__zoom" aria-hidden="true"><svg class="icone"><use href="#i-expand"/></svg></span>
+                      </a>
+                      <figcaption>Nouvelle commande sur plusieurs lignes : produit, quantité, taille, couleur et prix.</figcaption>
+                    </figure>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- 04. Jeu en Python (source : README du projet) -->
+            <article class="panneau" aria-labelledby="titre-policiers" data-nom="Policiers et Voleur">
+              <div class="panneau__corps">
+                <div class="panneau__texte">
+                  <span class="panneau__numero" aria-hidden="true">04</span>
+                  <h3 class="panneau__titre" id="titre-policiers">Policiers et Voleur</h3>
+                  <p class="projet__contexte">
+                    <span>Intelligence artificielle, semestre 5</span>
+                    <span class="prive"><svg class="icone" aria-hidden="true"><use href="#i-lock"/></svg>Dépôt privé</span>
+                  </p>
+                  <p class="panneau__resume">Deux intelligences artificielles qui s'affrontent : trois policiers poursuivent un voleur sur un plateau de 21 intersections. Aucun humain ne joue, chaque camp est piloté par son propre algorithme minimax, sur deux ordinateurs reliés en réseau.</p>
+                  <details class="projet__detail">
+                    <summary><svg class="icone" aria-hidden="true"><use href="#i-plus"/></svg>Voir les règles et l'intelligence artificielle</summary>
+                    <div class="projet__detail-contenu">
+                      <div>
+                        <h4 class="sous-titre">Règles du jeu</h4>
+                        <ul class="liste">
+                          <li>Le voleur gagne s'il revient sur sa base (l'intersection 10).</li>
+                          <li>Les policiers gagnent s'ils bloquent toutes ses sorties : pas de capture au contact.</li>
+                          <li>À chaque tour, le voleur bouge, puis un seul policier.</li>
+                          <li>Partie nulle au bout de 150 tours.</li>
+                        </ul>
+                      </div>
+                      <div>
+                        <h4 class="sous-titre">Intelligence artificielle et réseau</h4>
+                        <ul class="liste">
+                          <li>Deux fonctions d'évaluation distinctes : le voleur combine sa distance à la base (parcours en largeur) et ses sorties libres ; les policiers réduisent ses sorties.</li>
+                          <li>Pénalité de répétition et tirage au sort entre coups de même valeur, pour des parties variées.</li>
+                          <li>Messages JSON entre les deux PC, avec vérification de l'état du plateau à chaque coup.</li>
+                          <li>Réseau dans un fil séparé pour ne pas figer l'affichage.</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </details>
+                </div>
+                <div class="panneau__visuel">
+                  <dl class="couches-projet couches-projet--grand">
+                    <div><dt>Interface</dt><dd>Pygame : menu, écran d'attente, partie et fin de partie</dd></div>
+                    <div><dt>Logique</dt><dd>Deux minimax indépendants, parcours en largeur, réseau local avec messages JSON et threads</dd></div>
+                    <div><dt>Données</dt><dd>Plateau en graphe de 21 intersections, état de la partie dans un tuple de 4 nombres</dd></div>
+                  </dl>
+                </div>
+              </div>
+            </article>
+
+            <!-- 05. Catalogue de produits (dépôt privé) -->
+            <article class="panneau" aria-labelledby="titre-catalogue" data-nom="Catalogue de produits">
+              <div class="panneau__corps">
+                <div class="panneau__texte">
+                  <span class="panneau__numero" aria-hidden="true">05</span>
+                  <h3 class="panneau__titre" id="titre-catalogue">Catalogue de produits</h3>
+                  <p class="projet__contexte">
+                    <span>Application web</span>
+                    <span class="prive"><svg class="icone" aria-hidden="true"><use href="#i-lock"/></svg>Dépôt privé</span>
+                  </p>
+                  <p class="panneau__resume">Gestion de produits et de catégories, avec un CRUD complet.</p>
+                </div>
+                <div class="panneau__visuel">
+                  <dl class="couches-projet couches-projet--grand">
+                    <div><dt>Interface</dt><dd>Vues Blade avec un layout et des composants réutilisables</dd></div>
+                    <div><dt>Logique</dt><dd>Laravel, validation par Form Requests</dd></div>
+                    <div><dt>Données</dt><dd>Relations Eloquent, base SQLite</dd></div>
+                  </dl>
+                </div>
+              </div>
+            </article>
+
+            <!-- 06. Gestion des étudiants (dépôt privé) -->
+            <article class="panneau" aria-labelledby="titre-etudiants" data-nom="Gestion des étudiants">
+              <div class="panneau__corps">
+                <div class="panneau__texte">
+                  <span class="panneau__numero" aria-hidden="true">06</span>
+                  <h3 class="panneau__titre" id="titre-etudiants">Gestion des étudiants</h3>
+                  <p class="projet__contexte">
+                    <span>Application Android</span>
+                    <span class="prive"><svg class="icone" aria-hidden="true"><use href="#i-lock"/></svg>Dépôt privé</span>
+                  </p>
+                  <p class="panneau__resume">Ajout, modification, suppression et recherche d'étudiants sur tous les champs (nom, prénom, âge, e-mail).</p>
+                </div>
+                <div class="panneau__visuel">
+                  <dl class="couches-projet couches-projet--grand">
+                    <div><dt>Interface</dt><dd>Écrans Android, navigation par menu déroulant</dd></div>
+                    <div><dt>Logique</dt><dd>Java, Android Studio</dd></div>
+                    <div><dt>Données</dt><dd>Base SQLite locale</dd></div>
+                  </dl>
+                </div>
+              </div>
+            </article>
+
           </div>
 
-          <div class="etude__corps">
-            <div class="etude__fonctions">
-              <h4 class="sous-titre">Fonctions</h4>
-              <ul class="fonctions">
-                <li>Catalogue de médicaments avec photos</li>
-                <li>Stock par lots et règle FEFO<small>Le lot qui expire en premier sort en premier.</small></li>
-                <li>Fournisseurs, commandes d'achat et réceptions</li>
-                <li>Caisse avec reçu PDF</li>
-                <li>Tableau de bord d'alertes<small>Lots périmés, péremptions sous 30 jours, seuils de stock.</small></li>
-                <li>Rapport des ventes par période<small>Graphiques et export PDF.</small></li>
-                <li>Rôles et permissions</li>
-              </ul>
-            </div>
-
-            <div class="etude__pile">
-              <h4 class="sous-titre">Les trois couches</h4>
-              <dl class="couches-projet">
-                <div><dt>Interface</dt><dd>Bootstrap 5, reçus et rapports PDF avec ReportLab</dd></div>
-                <div><dt>Logique</dt><dd>Python, Django, rôles et permissions, tests automatisés</dd></div>
-                <div><dt>Données</dt><dd>SQLite ou PostgreSQL, photos des médicaments avec Pillow</dd></div>
-              </dl>
-
-              <h4 class="sous-titre">12 règles de gestion appliquées et testées, dont</h4>
-              <ul class="regles">
-                <li><svg class="icone" aria-hidden="true"><use href="#i-check"/></svg>Le stock n'est jamais négatif.</li>
-                <li><svg class="icone" aria-hidden="true"><use href="#i-check"/></svg>Une vente n'est comptée qu'une seule fois.</li>
-                <li><svg class="icone" aria-hidden="true"><use href="#i-check"/></svg>Les transactions sont atomiques.</li>
-                <li><svg class="icone" aria-hidden="true"><use href="#i-check"/></svg>Les prix historiques sont figés.</li>
-              </ul>
-
-              <p class="etude__doc">Documentation : dossier de conception (MCD, MLD, UML) et guide d'utilisation.</p>
-            </div>
-          </div>
-        </article>
-
-        <!-- Autres projets : TSENAN’TSIKA et Zaitra ont un dépôt public, les autres sont privés (aucun lien) -->
-        <div class="index-projets">
-
-          <!-- Projet transversal (source : CV), dépôt GitHub public -->
-          <article class="projet" aria-labelledby="titre-tsenantsika">
-            <div class="projet__intro">
-              <h3 class="projet__titre" id="titre-tsenantsika">TSENAN’TSIKA</h3>
-              <p class="projet__contexte">
-                <span>Projet transversal, <time datetime="2026-05">mai 2026</time></span>
-                <a class="projet__depot" href="https://github.com/Rohann-777/Tsenan-tsika" target="_blank" rel="noopener">
-                  <svg class="icone" aria-hidden="true"><use href="#i-github"/></svg>Voir le code sur GitHub<svg class="icone icone--petite" aria-hidden="true"><use href="#i-external"/></svg>
-                  <span class="visuellement-cache">(nouvel onglet)</span>
-                </a>
-              </p>
-              <p class="projet__resume">Système d'information qui surveille, en temps quasi réel, les prix des produits alimentaires de première nécessité à Madagascar.</p>
-            </div>
-            <dl class="couches-projet">
-              <div><dt>Interface</dt><dd>React (Vite) pour le web, React Native (Expo) pour le mobile</dd></div>
-              <div><dt>Logique</dt><dd>Python 3, FastAPI, authentification JWT, mots de passe hachés avec bcrypt, export PDF avec fpdf2</dd></div>
-              <div><dt>Données</dt><dd>PostgreSQL, ORM SQLAlchemy</dd></div>
-            </dl>
-            <details class="projet__detail">
-              <summary><svg class="icone" aria-hidden="true"><use href="#i-plus"/></svg>Voir les fonctions</summary>
-              <div class="projet__detail-contenu">
-                <ul class="liste">
-                  <li>Collecte des prix sur le terrain par des agents affectés à des villes pilotes.</li>
-                  <li>Détection automatique des variations de prix anormales.</li>
-                  <li>Calcul d'itinéraires d'approvisionnement optimaux.</li>
-                  <li>Tableau de bord destiné aux analystes du ministère et aux citoyens.</li>
-                </ul>
-              </div>
-            </details>
-          </article>
-
-          <!-- Zaitra, anciennement « Gestion de commandes textile ».
-               Dépôt GitHub public ; contenu vérifié dans le README et le code du projet. -->
-          <article class="projet" aria-labelledby="titre-zaitra">
-            <div class="projet__intro">
-              <h3 class="projet__titre" id="titre-zaitra">Zaitra</h3>
-              <p class="projet__contexte">
-                <span>Projet Framework Java, <time datetime="2026">2026</time></span>
-                <a class="projet__depot" href="https://github.com/Rohann-777/Zaitra" target="_blank" rel="noopener">
-                  <svg class="icone" aria-hidden="true"><use href="#i-github"/></svg>Voir le code sur GitHub<svg class="icone icone--petite" aria-hidden="true"><use href="#i-external"/></svg>
-                  <span class="visuellement-cache">(nouvel onglet)</span>
-                </a>
-              </p>
-              <p class="projet__resume">Gestion de production textile : suivi des commandes clients de la coupe à la livraison, avec contrôle des quantités à chaque étape, contrôle qualité et détection des retards.</p>
-            </div>
-            <dl class="couches-projet">
-              <div><dt>Interface</dt><dd>Angular 22 (composants standalone, signals) en TypeScript ; l'ancienne interface Thymeleaf reste servie par le back-end</dd></div>
-              <div><dt>Logique</dt><dd>Spring Boot 4.1 (Java 21), API REST, Spring Security avec 4 rôles, DTO validés, exceptions métier centralisées</dd></div>
-              <div><dt>Données</dt><dd>Spring Data JPA, base H2 ; les entités ne sont jamais exposées</dd></div>
-            </dl>
-
-            <!-- Captures d'écran de Zaitra. Un clic les agrandit (sans JavaScript, le lien ouvre simplement l'image). -->
-            <div class="ecrans">
-              <figure class="capture capture--grande">
-                <a class="capture__lien" href="assets/img/zaitra/statistiques.webp" aria-label="Agrandir la capture des statistiques de production">
-                  <img src="assets/img/zaitra/statistiques.webp" width="1348" height="638" loading="lazy" decoding="async"
-                       alt="Statistiques de production de Zaitra : nombre de commandes, commandes en retard, part livrée, taux de conformité, commandes par statut et répartition par priorité.">
-                  <span class="capture__zoom" aria-hidden="true"><svg class="icone"><use href="#i-expand"/></svg></span>
-                </a>
-                <figcaption>Statistiques de production : retards, conformité, commandes par statut et par priorité.</figcaption>
-              </figure>
-              <figure class="capture">
-                <a class="capture__lien" href="assets/img/zaitra/connexion.webp" aria-label="Agrandir la capture de la page de connexion">
-                  <img src="assets/img/zaitra/connexion.webp" width="1353" height="633" loading="lazy" decoding="async"
-                       alt="Page de connexion de Zaitra, avec la présentation du workflow et les quatre comptes de démonstration.">
-                  <span class="capture__zoom" aria-hidden="true"><svg class="icone"><use href="#i-expand"/></svg></span>
-                </a>
-                <figcaption>Connexion, avec un compte de démonstration pour chacun des quatre rôles.</figcaption>
-              </figure>
-              <figure class="capture">
-                <a class="capture__lien" href="assets/img/zaitra/nouvelle-commande.webp" aria-label="Agrandir la capture de création d'une commande">
-                  <img src="assets/img/zaitra/nouvelle-commande.webp" width="1335" height="633" loading="lazy" decoding="async"
-                       alt="Formulaire de nouvelle commande de Zaitra : client, date de livraison, priorité, et lignes de commande avec produit, quantité, taille, couleur et prix.">
-                  <span class="capture__zoom" aria-hidden="true"><svg class="icone"><use href="#i-expand"/></svg></span>
-                </a>
-                <figcaption>Nouvelle commande sur plusieurs lignes : produit, quantité, taille, couleur et prix.</figcaption>
-              </figure>
-            </div>
-
-            <details class="projet__detail">
-              <summary><svg class="icone" aria-hidden="true"><use href="#i-plus"/></svg>Voir le workflow, les fonctions et les règles métier</summary>
-              <div class="projet__detail-contenu">
-                <div>
-                  <h4 class="sous-titre" id="titre-workflow">Workflow de production</h4>
-                  <!-- Une vraie séquence : les étapes sont numérotées -->
-                  <ol class="workflow" aria-labelledby="titre-workflow">
-                    <li>Coupe</li>
-                    <li>Couture</li>
-                    <li>Finition</li>
-                    <li>Contrôle qualité</li>
-                    <li>Livraison</li>
-                  </ol>
-
-                  <h4 class="sous-titre">Fonctions</h4>
-                  <ul class="liste">
-                    <li>Commandes sur plusieurs lignes (produit, quantité, taille, couleur, prix), avec recherche, filtres par statut et par priorité, et pagination.</li>
-                    <li>Tableau de bord, liste des commandes en retard, statistiques par statut et par priorité.</li>
-                    <li>Clients et produits : recherche, création, modification et suppression protégée.</li>
-                    <li>Quatre rôles (administrateur, responsable, opérateur, consultation) : l'interface n'affiche que les actions autorisées.</li>
-                  </ul>
-                </div>
-                <div>
-                  <h4 class="sous-titre">Règles métier, appliquées côté serveur</h4>
-                  <ul class="liste">
-                    <li>Les étapes de production s'enchaînent dans l'ordre.</li>
-                    <li>La quantité traitée à une étape ne peut dépasser ni la quantité commandée, ni celle de l'étape précédente.</li>
-                    <li>Une commande n'est livrée que si elle est conforme et que sa production est terminée.</li>
-                    <li>Une commande livrée ou annulée ne peut plus être modifiée ; elle ne peut être supprimée qu'avant le démarrage de la production.</li>
-                  </ul>
-                </div>
-              </div>
-            </details>
-          </article>
-
-          <!-- Jeu en Python (source : README du projet) -->
-          <article class="projet" aria-labelledby="titre-policiers">
-            <div class="projet__intro">
-              <h3 class="projet__titre" id="titre-policiers">Policiers et Voleur</h3>
-              <p class="projet__contexte">
-                Intelligence artificielle, semestre 5
-                <span class="prive"><svg class="icone" aria-hidden="true"><use href="#i-lock"/></svg>Dépôt privé</span>
-              </p>
-              <p class="projet__resume">Deux intelligences artificielles qui s'affrontent : trois policiers poursuivent un voleur sur un plateau de 21 intersections. Aucun humain ne joue, chaque camp est piloté par son propre algorithme minimax, sur deux ordinateurs reliés en réseau.</p>
-            </div>
-            <dl class="couches-projet">
-              <div><dt>Interface</dt><dd>Pygame : menu, écran d'attente, partie et fin de partie</dd></div>
-              <div><dt>Logique</dt><dd>Deux minimax indépendants, parcours en largeur, réseau local avec messages JSON et threads</dd></div>
-              <div><dt>Données</dt><dd>Plateau en graphe de 21 intersections, état de la partie dans un tuple de 4 nombres</dd></div>
-            </dl>
-            <details class="projet__detail">
-              <summary><svg class="icone" aria-hidden="true"><use href="#i-plus"/></svg>Voir les règles et l'intelligence artificielle</summary>
-              <div class="projet__detail-contenu">
-                <div>
-                  <h4 class="sous-titre">Règles du jeu</h4>
-                  <ul class="liste">
-                    <li>Le voleur gagne s'il revient sur sa base (l'intersection 10).</li>
-                    <li>Les policiers gagnent s'ils bloquent toutes ses sorties : pas de capture au contact.</li>
-                    <li>À chaque tour, le voleur bouge, puis un seul policier.</li>
-                    <li>Partie nulle au bout de 150 tours.</li>
-                  </ul>
-                </div>
-                <div>
-                  <h4 class="sous-titre">Intelligence artificielle et réseau</h4>
-                  <ul class="liste">
-                    <li>Deux fonctions d'évaluation distinctes : le voleur combine sa distance à la base (parcours en largeur) et ses sorties libres ; les policiers réduisent ses sorties.</li>
-                    <li>Pénalité de répétition et tirage au sort entre coups de même valeur, pour des parties variées.</li>
-                    <li>Messages JSON entre les deux PC, avec vérification de l'état du plateau à chaque coup.</li>
-                    <li>Réseau dans un fil séparé pour ne pas figer l'affichage.</li>
-                  </ul>
-                </div>
-              </div>
-            </details>
-          </article>
-
-          <article class="projet" aria-labelledby="titre-catalogue">
-            <div class="projet__intro">
-              <h3 class="projet__titre" id="titre-catalogue">Catalogue de produits</h3>
-              <p class="projet__contexte">
-                Application web
-                <span class="prive"><svg class="icone" aria-hidden="true"><use href="#i-lock"/></svg>Dépôt privé</span>
-              </p>
-              <p class="projet__resume">Gestion de produits et de catégories, avec un CRUD complet.</p>
-            </div>
-            <dl class="couches-projet">
-              <div><dt>Interface</dt><dd>Vues Blade avec un layout et des composants réutilisables</dd></div>
-              <div><dt>Logique</dt><dd>Laravel, validation par Form Requests</dd></div>
-              <div><dt>Données</dt><dd>Relations Eloquent, base SQLite</dd></div>
-            </dl>
-          </article>
-
-          <article class="projet" aria-labelledby="titre-etudiants">
-            <div class="projet__intro">
-              <h3 class="projet__titre" id="titre-etudiants">Gestion des étudiants</h3>
-              <p class="projet__contexte">
-                Application Android
-                <span class="prive"><svg class="icone" aria-hidden="true"><use href="#i-lock"/></svg>Dépôt privé</span>
-              </p>
-              <p class="projet__resume">Ajout, modification, suppression et recherche d'étudiants sur tous les champs (nom, prénom, âge, e-mail).</p>
-            </div>
-            <dl class="couches-projet">
-              <div><dt>Interface</dt><dd>Écrans Android, navigation par menu déroulant</dd></div>
-              <div><dt>Logique</dt><dd>Java, Android Studio</dd></div>
-              <div><dt>Données</dt><dd>Base SQLite locale</dd></div>
-            </dl>
-          </article>
-
+          <!-- Barre de progression de la galerie horizontale : remplie et affichée par main.js -->
+          <nav class="defile__barre" aria-label="Aller directement à un projet" hidden>
+            <p class="defile__compteur" aria-hidden="true"><strong class="defile__actuel">01</strong> / <span class="defile__total">06</span></p>
+            <ol class="defile__points"></ol>
+          </nav>
         </div>
       </div>
     </section>
@@ -603,6 +642,18 @@
       </a>
     </div>
   </footer>
+
+  <!-- Panneau latéral des détails d'un projet, utilisé en mode galerie horizontale (géré par main.js).
+       Le contenu du bouton « Voir… » du projet y est déplacé à l'ouverture, puis remis à sa place. -->
+  <dialog class="fiche" aria-labelledby="fiche-titre">
+    <div class="fiche__tete">
+      <p class="fiche__titre" id="fiche-titre"></p>
+      <button class="bouton-icone fiche__fermer" type="button" aria-label="Fermer les détails">
+        <svg class="icone" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+    <div class="fiche__contenu"></div>
+  </dialog>
 
   <!-- Fenêtre d'agrandissement des captures (gérée par assets/js/main.js) -->
   <dialog class="visionneuse" aria-label="Capture d'écran agrandie">

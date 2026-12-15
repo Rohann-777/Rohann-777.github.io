@@ -135,7 +135,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ---------------------------------------------------------------
-  // 6. Visionneuse : agrandit les captures de PharmaGest
+  // 6. Visionneuse : agrandit les captures de PharmaGest et de Zaitra
   // ---------------------------------------------------------------
   const visionneuse = document.querySelector(".visionneuse");
   if (visionneuse && typeof visionneuse.showModal === "function") {
@@ -180,5 +180,214 @@ document.addEventListener("DOMContentLoaded", () => {
         } catch (e) { /* copie refusée par le navigateur : le lien mailto reste disponible */ }
       });
     });
+  }
+
+  // ---------------------------------------------------------------
+  // 8. Projets : galerie horizontale pilotée par le défilement
+  //    En faisant défiler la page vers le bas, la scène reste fixée à l'écran
+  //    et les projets glissent de droite à gauche. Activée seulement sur grand
+  //    écran, si les animations ne sont pas réduites et si chaque projet tient
+  //    dans la hauteur de l'écran ; sinon les projets restent empilés.
+  // ---------------------------------------------------------------
+  const defile = document.querySelector(".defile");
+  const scene = document.querySelector(".defile__scene");
+  const piste = document.querySelector(".defile__piste");
+  const panneaux = Array.from(document.querySelectorAll(".panneau"));
+  const barre = document.querySelector(".defile__barre");
+  const fiche = document.querySelector(".fiche");
+
+  if (defile && scene && piste && barre && panneaux.length) {
+    const ecranAdapte = window.matchMedia("(min-width: 64rem) and (min-height: 36rem)");
+    let actif = false;
+    let debut = 0;      // position de défilement où la scène se fixe
+    let distance = 0;   // longueur totale du glissement horizontal, en pixels
+    let largeur = 1;    // largeur d'un panneau (celle de l'écran)
+    let actuel = 0;     // décalage affiché
+    let cible = 0;      // décalage demandé par le défilement
+    let enCours = false;
+
+    // Barre de progression : un bouton par projet, qui mène directement au projet
+    const liste = barre.querySelector(".defile__points");
+    const compteur = barre.querySelector(".defile__actuel");
+    barre.querySelector(".defile__total").textContent = String(panneaux.length).padStart(2, "0");
+    const points = panneaux.map((panneau, i) => {
+      const element = document.createElement("li");
+      const bouton = document.createElement("button");
+      bouton.type = "button";
+      bouton.className = "defile__point";
+      bouton.textContent = panneau.dataset.nom;
+      bouton.addEventListener("click", () => allerA(i, "smooth"));
+      element.appendChild(bouton);
+      liste.appendChild(element);
+      return bouton;
+    });
+
+    function mesurer() {
+      const hauteurEntete = entete.offsetHeight;
+      racine.style.setProperty("--hauteur-entete-reelle", `${hauteurEntete}px`);
+      largeur = scene.clientWidth || 1;
+      distance = largeur * (panneaux.length - 1);
+      // La section doit être assez haute pour « contenir » tout le glissement horizontal
+      defile.style.height = `${scene.offsetHeight + distance}px`;
+      debut = defile.getBoundingClientRect().top + window.scrollY - hauteurEntete;
+    }
+
+    // Chaque projet doit tenir entièrement dans la hauteur de la scène
+    const toutTient = () => panneaux.every(
+      (p) => p.querySelector(".panneau__corps").offsetHeight <= p.clientHeight + 1
+    );
+
+    const calculerCible = () => Math.min(distance, Math.max(0, window.scrollY - debut));
+
+    // Applique le décalage et donne à chaque panneau sa position (--d) pour les effets de profondeur
+    function dessiner() {
+      piste.style.transform = `translate3d(${-actuel}px, 0, 0)`;
+      if (scene.scrollLeft) scene.scrollLeft = 0; // le navigateur peut décaler la scène lors d'un focus
+      const position = actuel / largeur;
+      panneaux.forEach((panneau, i) => {
+        const d = Math.max(-1, Math.min(1, i - position));
+        panneau.style.setProperty("--d", d.toFixed(4));
+        panneau.style.setProperty("--ad", Math.abs(d).toFixed(4));
+      });
+      const index = Math.round(position);
+      compteur.textContent = String(index + 1).padStart(2, "0");
+      points.forEach((bouton, i) => {
+        bouton.style.setProperty("--remplissage", Math.max(0, Math.min(1, position - i + 1)).toFixed(4));
+        if (i === index) bouton.setAttribute("aria-current", "true");
+        else bouton.removeAttribute("aria-current");
+      });
+    }
+
+    // Lissage : le décalage affiché rattrape la cible en douceur, image après image
+    function boucle() {
+      const ecart = cible - actuel;
+      actuel = Math.abs(ecart) < 0.5 ? cible : actuel + ecart * 0.12;
+      dessiner();
+      if (actuel !== cible) requestAnimationFrame(boucle);
+      else enCours = false;
+    }
+
+    function surDefilement() {
+      if (!actif) return;
+      cible = calculerCible();
+      if (!enCours) {
+        enCours = true;
+        requestAnimationFrame(boucle);
+      }
+    }
+
+    function allerA(i, comportement) {
+      window.scrollTo({ top: debut + i * largeur, behavior: comportement });
+    }
+
+    function activer() {
+      actif = true;
+      racine.classList.add("defile--actif");
+      racine.classList.remove("panneaux-glissent");
+      barre.hidden = false;
+      // En galerie, les détails s'ouvrent dans le panneau latéral : on referme les blocs dépliés
+      panneaux.forEach((p) => p.querySelector(".projet__detail")?.removeAttribute("open"));
+      // Les images situées hors champ (à droite) sont chargées tout de suite pour éviter un vide
+      piste.querySelectorAll('img[loading="lazy"]').forEach((img) => { img.loading = "eager"; });
+      mesurer();
+      actuel = cible = calculerCible();
+      dessiner();
+    }
+
+    function desactiver() {
+      actif = false;
+      racine.classList.remove("defile--actif");
+      barre.hidden = true;
+      defile.style.height = "";
+      piste.style.transform = "";
+      panneaux.forEach((p) => { p.style.removeProperty("--d"); p.style.removeProperty("--ad"); });
+      if (fiche && fiche.open) fiche.close();
+    }
+
+    // Mode normal sur téléphone : chaque panneau glisse depuis la droite en apparaissant
+    let observateur = null;
+    function preparerGlissement() {
+      if (mouvementReduit.matches || !("IntersectionObserver" in window)) {
+        racine.classList.remove("panneaux-glissent");
+        return;
+      }
+      racine.classList.add("panneaux-glissent");
+      if (!observateur) {
+        observateur = new IntersectionObserver((entrees) => {
+          entrees.forEach((entree) => {
+            if (entree.isIntersecting) entree.target.classList.add("est-visible");
+          });
+        }, { rootMargin: "0px 0px -12% 0px" });
+        panneaux.forEach((p) => observateur.observe(p));
+      }
+    }
+
+    // Choisit le bon mode selon l'écran ; appelé au chargement et à chaque redimensionnement
+    function evaluer() {
+      const voulu = ecranAdapte.matches && !mouvementReduit.matches;
+      if (voulu) {
+        if (!actif) activer();
+        else { mesurer(); actuel = cible = calculerCible(); dessiner(); }
+        if (!toutTient()) desactiver(); // écran trop bas pour au moins un projet
+      } else if (actif) {
+        desactiver();
+      }
+      if (!actif) preparerGlissement();
+    }
+
+    // Clavier : la touche Tab fait défiler la page jusqu'au projet qui reçoit le focus
+    piste.addEventListener("focusin", (e) => {
+      if (!actif) return;
+      const i = panneaux.findIndex((p) => p.contains(e.target));
+      if (i < 0) return;
+      if (Math.round(actuel / largeur) !== i) {
+        allerA(i, "auto");
+        actuel = cible = i * largeur;
+      }
+      dessiner();
+    });
+
+    // Détails d'un projet : en galerie, ils s'ouvrent dans le panneau latéral.
+    // Le contenu y est déplacé (pas copié), puis remis à sa place à la fermeture.
+    if (fiche && typeof fiche.showModal === "function") {
+      const titreFiche = fiche.querySelector(".fiche__titre");
+      const contenuFiche = fiche.querySelector(".fiche__contenu");
+      let detailsOrigine = null;
+      let contenuDeplace = null;
+
+      panneaux.forEach((panneau) => {
+        const details = panneau.querySelector(".projet__detail");
+        if (!details) return;
+        details.querySelector("summary").addEventListener("click", (e) => {
+          if (!actif) return; // en mode normal, le bloc se déplie comme d'habitude
+          e.preventDefault();
+          detailsOrigine = details;
+          contenuDeplace = details.querySelector(".projet__detail-contenu");
+          titreFiche.textContent = panneau.dataset.nom;
+          contenuFiche.appendChild(contenuDeplace);
+          fiche.scrollTop = 0;
+          fiche.showModal();
+        });
+      });
+
+      fiche.querySelector(".fiche__fermer").addEventListener("click", () => fiche.close());
+      fiche.addEventListener("click", (e) => { if (e.target === fiche) fiche.close(); });
+      fiche.addEventListener("close", () => {
+        if (contenuDeplace && detailsOrigine) detailsOrigine.appendChild(contenuDeplace);
+        contenuDeplace = detailsOrigine = null;
+      });
+    }
+
+    evaluer();
+    window.addEventListener("scroll", surDefilement, { passive: true });
+    let attenteRedim = 0;
+    window.addEventListener("resize", () => {
+      cancelAnimationFrame(attenteRedim);
+      attenteRedim = requestAnimationFrame(evaluer);
+    });
+    window.addEventListener("load", evaluer); // après le chargement des polices et des images
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(evaluer);
+    ecranAdapte.addEventListener?.("change", evaluer);
+    mouvementReduit.addEventListener?.("change", evaluer);
   }
 });
