@@ -71,6 +71,15 @@ et le choix du visiteur est mémorisé dans son navigateur.
 Les icônes (style Lucide, licence ISC) sont regroupées au début de `index.html`, dans la balise
 `<svg class="sprite">`. Pour en utiliser une : `<svg class="icone"><use href="#i-mail"/></svg>`.
 
+Les logos des compétences viennent de [Simple Icons](https://simpleicons.org) (licence CC0) ; leurs
+symboles commencent par `t-` (par exemple `#t-python`). Pour ajouter une compétence :
+1. Copier le tracé (`<path d="…">`) du logo depuis simpleicons.org dans un nouveau
+   `<symbol id="t-nom" viewBox="0 0 24 24">` de la bibliothèque d'icônes.
+2. Ajouter une tuile dans la bonne rangée de la section Compétences :
+   `<li class="techno"><span class="techno__logo" aria-hidden="true"><svg class="techno__icone"><use href="#t-nom"/></svg></span><span class="techno__nom">Nom</span></li>`
+
+Les marques citées appartiennent à leurs propriétaires ; leurs logos servent seulement à identifier les technologies.
+
 ## Mise en ligne avec GitHub Pages
 
 1. Créer un dépôt public sur GitHub (par exemple `Rohann-777.github.io` pour avoir l'adresse

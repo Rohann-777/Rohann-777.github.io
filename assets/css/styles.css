@@ -1071,27 +1071,100 @@ small { font-size: var(--t-14); }
   font-size: var(--t-21);
   font-weight: 600;
 }
+/* Grille de tuiles : autant de colonnes que la largeur le permet, toutes de même taille */
 .couche__liste {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
+  gap: 0.625rem;
+}
+.couche__liste--langues { grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); }
+
+/* Une tuile : le logo dans un petit carré, puis le nom */
+.techno {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 2rem;
-  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.25rem;
+  padding: 0.5rem 0.875rem 0.5rem 0.5rem;
+  border: 1px solid var(--filet);
+  border-radius: 10px;
+  background: var(--voile);
+  font-size: 0.9375rem;
   font-weight: 500;
-  line-height: 1.2;
-  letter-spacing: -0.015em;
+  line-height: 1.25;
+  transition:
+    border-color var(--moyen) ease,
+    background-color var(--moyen) ease,
+    transform var(--moyen) var(--ease-out);
 }
-/* Listes longues (outils, systèmes) : un peu plus petites pour rester lisibles */
-.couche__liste--dense {
-  gap: 0.375rem 1.5rem;
-  font-size: clamp(1.25rem, 2.2vw, 1.625rem);
+.techno__logo {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--filet);
+  border-radius: 8px;
+  background: var(--fond);
+  color: var(--texte);
+  transition: color var(--moyen) ease, border-color var(--moyen) ease;
 }
-.couche__liste .niveau {
+/* Logos de marque : forme pleine, dans la couleur du texte (lisible dans les deux thèmes) */
+.techno__icone {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: currentColor;
+}
+/* Icônes génériques : tracé fin */
+.techno__icone--trait {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* Langues : le code de la langue à la place du logo */
+.techno__logo--texte {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.techno .niveau {
   display: block;
-  margin-top: 0.25rem;
+  margin-top: 0.125rem;
   color: var(--texte-doux);
-  font-size: var(--t-14);
+  font-size: 0.8125rem;
   font-weight: 400;
-  letter-spacing: 0;
+}
+
+/* Apparition en cascade quand la rangée entre à l'écran (activée par main.js) */
+.technos-animees .couche .techno {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 600ms var(--ease-out) calc(var(--i, 0) * 35ms),
+    transform 700ms var(--ease-out) calc(var(--i, 0) * 35ms),
+    border-color var(--moyen) ease,
+    background-color var(--moyen) ease;
+}
+.technos-animees .couche.est-visible .techno {
+  opacity: 1;
+  transform: none;
+}
+
+/* Survol : la tuile se soulève et le logo passe en bleu */
+@media (hover: hover) and (pointer: fine) {
+  .techno:hover,
+  .technos-animees .couche.est-visible .techno:hover {
+    border-color: color-mix(in srgb, var(--bleu) 60%, transparent);
+    background: color-mix(in srgb, var(--bleu) 7%, transparent);
+    transform: translateY(-2px);
+    transition-delay: 0s;
+  }
+  .techno:hover .techno__logo {
+    border-color: color-mix(in srgb, var(--bleu) 45%, transparent);
+    color: var(--bleu);
+  }
 }
 
 /* Mini-pile 3D : trois plaques isométriques, la couche concernée est en bleu */

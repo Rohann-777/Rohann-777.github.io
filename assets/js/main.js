@@ -183,6 +183,25 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ---------------------------------------------------------------
+  // 7 bis. Compétences : les tuiles apparaissent en cascade, rangée par rangée
+  // ---------------------------------------------------------------
+  const rangees = document.querySelectorAll(".couche");
+  if (rangees.length && "IntersectionObserver" in window && !mouvementReduit.matches) {
+    rangees.forEach((rangee) => {
+      rangee.querySelectorAll(".techno").forEach((tuile, i) => tuile.style.setProperty("--i", i));
+    });
+    racine.classList.add("technos-animees");
+    const observateurTuiles = new IntersectionObserver((entrees) => {
+      entrees.forEach((entree) => {
+        if (!entree.isIntersecting) return;
+        entree.target.classList.add("est-visible");
+        observateurTuiles.unobserve(entree.target); // une seule fois
+      });
+    }, { rootMargin: "0px 0px -10% 0px" });
+    rangees.forEach((rangee) => observateurTuiles.observe(rangee));
+  }
+
+  // ---------------------------------------------------------------
   // 8. Projets : galerie horizontale pilotée par le défilement
   //    En faisant défiler la page vers le bas, la scène reste fixée à l'écran
   //    et les projets glissent de droite à gauche. Activée seulement sur grand
