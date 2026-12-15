@@ -663,6 +663,11 @@ small { font-size: var(--t-14); }
   .ecrans { grid-template-columns: 1fr 1fr; }
   .capture--grande { grid-column: 1 / -1; }
 }
+/* Captures dans une fiche projet (Zaitra) : sur toute la largeur de la fiche */
+.projet > .ecrans { margin-top: 0; }
+@media (min-width: 64rem) {
+  .projet > .ecrans { grid-column: 1 / -1; }
+}
 .capture__lien {
   position: relative;
   display: block;
