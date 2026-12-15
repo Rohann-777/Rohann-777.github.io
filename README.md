@@ -27,22 +27,34 @@ Double-cliquer sur `index.html` : la page s'ouvre dans le navigateur.
 ```
 index.html                  toute la page (accueil, projets, compétences, parcours, contact)
 assets/css/styles.css       styles ; couleurs et tailles réglables en haut du fichier (:root)
-assets/js/main.js           thème, menu, ajustement du nom géant, visionneuse, bouton « Copier »
+assets/js/main.js           thème, menu, nom géant, visionneuse, bouton « Copier »,
+                            animations des compétences et du parcours, galerie des projets
 assets/js/scene3d.js        scène 3D de l'accueil
 assets/js/vendor/           Three.js 0.149.0 (licence MIT, fichier LICENSE-three.txt)
 assets/fonts/               Inter (licence OFL, fichier LICENSE-inter.txt)
 assets/img/favicon.svg      icône de l'onglet
 assets/img/pharmagest/      captures d'écran de PharmaGest (format WebP)
+assets/img/zaitra/          captures d'écran de Zaitra (format WebP)
 assets/cv/                  CV téléchargeable
 ```
 
 ## Mettre à jour le contenu
 
 ### Ajouter un projet
-Dans `index.html`, section Projets, copier un bloc `<article class="projet">...</article>`,
-le coller à la suite, puis changer le titre, le résumé et les trois couches (`<dl class="couches-projet">`).
-Penser à donner un `id` unique au titre (`titre-...`) et à le reprendre dans `aria-labelledby`.
-Le bloc `<details>` (« Voir les fonctions ») est facultatif.
+Dans `index.html`, section Projets, copier un bloc `<article class="panneau">...</article>`
+de la galerie (`<div class="defile__piste">`), le coller à la suite, puis changer le titre,
+le résumé et les trois couches (`<dl class="couches-projet">`).
+- Donner un `id` unique au titre (`titre-...`) et le reprendre dans `aria-labelledby`.
+- Mettre le nom court du projet dans `data-nom` : il sert à la barre de progression de la galerie.
+- Mettre à jour le numéro du panneau (`panneau__numero`), le total (`defile__total`)
+  et le nombre de projets annoncé dans l'introduction de la section.
+- Le bloc `<details class="projet__detail">` (« Voir les fonctions ») est facultatif ;
+  sur grand écran, son contenu s'ouvre dans un panneau latéral.
+
+### Galerie horizontale
+Sur un écran assez grand (au moins 1024 × 576 px), les projets défilent de gauche à droite
+pendant que l'on fait défiler la page. Sur mobile, sur un petit écran ou avec le réglage
+« réduire les animations », ils s'affichent simplement les uns sous les autres.
 
 ### Remplacer le CV
 Remplacer `assets/cv/CV-RAKOTOJAONA-Tsiaronomena-Rohann.pdf` par la nouvelle version, en gardant le même nom.
